@@ -19,6 +19,7 @@ body{background:var(--noc);color:var(--nisan);font-family:var(--body);font-weigh
 img,svg{display:block;max-width:100%}
 [hidden]{display:none!important}
 a{color:inherit}
+a[href^="tel:"],a[href^="mailto:"]{white-space:nowrap}
 :focus-visible{outline:2px solid var(--zlato);outline-offset:3px;border-radius:2px}
 .wrap{width:min(var(--max),100% - 3rem);margin-inline:auto}
 h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.15}

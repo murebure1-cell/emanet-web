@@ -210,11 +210,11 @@ const DANI_DE = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag'
 (() => {
   // prekidač u meniju (na svim stranicama)
   const css = document.createElement('style');
-  css.textContent = `.lang{display:flex;border:1px solid rgba(194,162,103,.4);border-radius:999px;overflow:hidden;margin-left:auto;margin-right:.8rem;flex:none}
-@media (max-width:400px){.lang{margin-left:.5rem;margin-right:.5rem}.lang button{min-width:34px;padding:.5rem .5rem}}
-.lang button{background:none;border:0;color:var(--magla,#9fb2ab);font:600 .78rem/1 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:.06em;padding:.5rem .7rem;cursor:pointer;min-width:40px;min-height:34px}
-.lang button[aria-pressed="true"]{background:#c2a267;color:#0b1d1a}
-@media (min-width:961px){.lang{order:3;margin-left:1.4rem;margin-right:0}.nav .wrap > .btn{order:4;margin-left:1rem}}`;
+  css.textContent = `.jezik-prekidac{display:flex;border:1px solid rgba(194,162,103,.4);border-radius:999px;overflow:hidden;margin-left:auto;margin-right:.8rem;flex:none}
+@media (max-width:400px){.jezik-prekidac{margin-left:.5rem;margin-right:.5rem}.jezik-prekidac button{min-width:34px;padding:.5rem .5rem}}
+.jezik-prekidac button{background:none;border:0;color:var(--magla,#9fb2ab);font:600 .78rem/1 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:.06em;padding:.5rem .7rem;cursor:pointer;min-width:40px;min-height:34px}
+.jezik-prekidac button[aria-pressed="true"]{background:#c2a267;color:#0b1d1a}
+@media (min-width:961px){.jezik-prekidac{order:3;margin-left:1.4rem;margin-right:0}.nav .wrap > .btn{order:4;margin-left:1rem}}`;
   document.head.appendChild(css);
 
   function prevedi(root) {
@@ -235,7 +235,7 @@ const DANI_DE = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag'
     const wrap = document.querySelector('.nav .wrap');
     if (wrap) {
       const l = document.createElement('div');
-      l.className = 'lang'; l.setAttribute('role', 'group'); l.setAttribute('aria-label', jezikDE ? 'Sprache' : 'Jezik');
+      l.className = 'jezik-prekidac'; l.setAttribute('role', 'group'); l.setAttribute('aria-label', jezikDE ? 'Sprache' : 'Jezik');
       l.innerHTML = `<button type="button" lang="bs" aria-pressed="${!jezikDE}">BS</button><button type="button" lang="de" aria-pressed="${jezikDE}">DE</button>`;
       l.onclick = e => { const j = e.target.getAttribute('lang'); if (!j || (j === 'de') === jezikDE) return; localStorage.setItem('emanet.jezik', j); location.reload(); };
       wrap.insertBefore(l, document.getElementById('menuBtn'));
