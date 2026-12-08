@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sjećanje | EMANET pogrebno društvo</title>
+<meta name="description" content="Sjećanje na rahmetliju: riječ o njegovom životu i dova.">
+<script src="js/i18n.js"></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0b1d1a">
+<link rel="icon" href="/assets/bestattung-znak.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/ikone/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EMANET">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@300;400;500;600;700&family=Amiri&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.memorial{padding:8.5rem 0 5rem;background:radial-gradient(90% 60% at 50% 0%,#1d4640 0%,var(--noc) 70%);text-align:center}
+.memorial .wrap{max-width:720px}
+.mjesec{width:44px;height:44px;margin:0 auto;color:var(--zlato)}
+.kicker{margin:1.2rem auto 0;color:var(--magla);font-size:.95rem}
+.memorial h1{font-size:clamp(2.3rem,7vw,3.8rem);margin-top:.4rem}
+.godine{font-family:var(--display);font-size:1.5rem;color:var(--zlato);margin-top:.3rem}
+.foto{width:170px;aspect-ratio:3/4;object-fit:cover;margin:2rem auto 0;border:1px solid rgba(194,162,103,.5);padding:6px;background:var(--cempres)}
+.cinjenice{margin:1.6rem auto 0;color:var(--magla);max-width:52ch}
+.cinjenice p + p{margin-top:.3rem}
+.zivot{margin-top:3.2rem;text-align:left;border-top:1px solid rgba(194,162,103,.25);padding-top:2.4rem}
+.zivot h2{font-size:1.8rem;text-align:center}
+.zivot p{font-size:1.15rem;line-height:1.85;margin:1rem auto 0;max-width:60ch}
+.zivot .prazno{color:var(--magla);text-align:center;font-size:1rem}
+.dova{margin-top:3.2rem;background:linear-gradient(160deg,var(--cempres-2),var(--cempres));border:1px solid rgba(194,162,103,.3);border-radius:22px;padding:2.2rem 1.6rem}
+.dova .ar{font-family:"Amiri",serif;font-size:clamp(1.6rem,5vw,2.1rem);line-height:1.7;color:var(--zlato)}
+.dova .prijevod{margin:.8rem auto 0;font-style:italic;color:var(--nisan)}
+.dova .izvor{font-size:.85rem;color:var(--magla);margin:.4rem auto 0}
+.dova .poziv{margin:1.4rem auto 0;font-size:1.1rem}
+.ozal{margin-top:2.4rem;color:var(--magla);font-size:.98rem}
+.ozal b{display:block;color:var(--nisan);font-weight:500;margin-bottom:.2rem}
+.akcije{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:2.6rem}
+.nema{padding:2rem 0}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="EMANET Bestattung, početna stranica"><img class="brand-znak" src="assets/bestattung-znak.svg" alt="" width="46" height="46"><span class="brand-word"><span class="bw">BEST<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M1.5 24 10 1.5 18.5 24" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linejoin="miter"/><path d="M10 13 14.4 24H5.6Z" fill="#3f9b3a"/></svg>TTUNG</span><span class="bb">POGREBNO DRUŠTVO</span></span></a>
+    <button class="menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="menu">Meni</button>
+    <ul id="menu">
+      <li><a href="index.html#usluge">Usluge</a></li>
+      <li><a href="index.html#prevoz">Prevoz</a></li>
+      <li><a href="index.html#kako-radimo">Kako radimo</a></li>
+      <li><a href="posmrtnice.html">Posmrtnice</a></li>
+      <li><a href="index.html#o-nama">O nama</a></li>
+      <li><a href="index.html#ispracaji">Sjećanja</a></li>
+      <li><a href="index.html#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="btn" href="tel:+436604834909">Pozovite nas</a>
+  </div>
+</header>
+
+<main class="memorial">
+  <div class="wrap" id="sadrzaj">
+    <div class="nema">
+      <h1>Sjećanje nije pronađeno</h1>
+      <p class="kicker">Možda je uklonjeno ili link nije potpun. Pogledajte sve posmrtnice.</p>
+      <div class="akcije"><a class="btn" href="posmrtnice.html#objavljene">Sve posmrtnice</a></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> EMANET d.o.o. Sapna. ID broj 210283390003.</span>
+    <span>Servis 0–24 h: <a href="tel:+436604834909">+43 660 483 49 09</a>, <a href="tel:+38761732684">+387 61 732 684</a></span>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+<script src="js/arhiva.js"></script>
+<script src="js/sjecanje.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

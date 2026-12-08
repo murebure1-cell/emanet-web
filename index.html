@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMANET d.o.o. Sapna | Pogrebne usluge i prevoz umrlih iz Austrije i EU</title>
+<meta name="description" content="Pogrebno društvo EMANET d.o.o. Sapna: prevoz umrlih iz Austrije i EU u BiH i regiju, kompletna papirologija, gasul, ukopno mjesto, posmrtnice i dženaza. Dostupni 24 sata.">
+<script src="js/i18n.js"></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0b1d1a">
+<link rel="icon" href="/assets/bestattung-znak.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/ikone/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EMANET">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@300;400;500;600;700&family=Amiri:wght@700&family=Noto+Serif:ital,wght@0,500;0,600;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noc:#0b1d1a;        /* noćna čempres zelena, pozadina */
+  --cempres:#12302b;    /* površine */
+  --cempres-2:#1a3d37;
+  --nisan:#eef0ec;      /* bijeli kamen nišana, tekst */
+  --magla:#9fb2ab;      /* sekundarni tekst */
+  --zlato:#c2a267;      /* zlatni list, akcent */
+  --zlato-tamno:#8c7344;
+  --display:"Marcellus", "Times New Roman", serif;
+  --body:"Hanken Grotesk", system-ui, sans-serif;
+  --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--noc);color:var(--nisan);font-family:var(--body);font-weight:300;font-size:1.0625rem;line-height:1.7;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--zlato);outline-offset:3px;border-radius:2px}
+.wrap{width:min(var(--max),100% - 3rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.15;letter-spacing:.005em}
+h2{font-size:clamp(2rem,4vw,3.1rem);margin-bottom:1.25rem}
+h3{font-size:1.45rem;margin-bottom:.4rem}
+p{max-width:64ch}
+.muted{color:var(--magla)}
+.section{padding:clamp(5rem,10vw,8.5rem) 0}
+.lead{font-size:1.2rem;color:var(--magla);max-width:56ch}
+
+/* ---------- navigacija ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,backdrop-filter .4s}
+.nav.scrolled{background:rgba(11,29,26,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(194,162,103,.15)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{display:flex;align-items:center;gap:.8rem;text-decoration:none}
+.brand-znak{width:46px;height:46px;flex:none}
+.brand-word{display:flex;flex-direction:column;line-height:1}
+.bw{display:flex;align-items:flex-end;font:700 1.34rem/1 var(--body);letter-spacing:.03em;color:var(--nisan)}
+.bw svg{width:.8em;height:.76em;margin:0 .04em .02em}
+.bb{display:block;margin-top:5px;background:#3f9b3a;color:#fff;font:600 .55rem/1 var(--body);letter-spacing:.34em;padding:3px 0 3px .34em;text-align:center;white-space:nowrap}
+.nav ul{display:flex;gap:2rem;list-style:none}
+.nav ul a{text-decoration:none;font-size:.95rem;color:var(--magla);transition:color .2s}
+.nav ul a:hover{color:var(--nisan)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font:500 .98rem var(--body);text-decoration:none;padding:.85rem 1.5rem;border-radius:999px;border:1px solid var(--zlato);color:var(--noc);background:var(--zlato);cursor:pointer;transition:background .25s,color .25s,transform .15s}
+.btn:hover{background:#d4b77f}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--nisan);border-color:rgba(238,240,236,.3)}
+.btn.ghost:hover{border-color:var(--zlato);color:var(--zlato)}
+.nav .btn{padding:.6rem 1.15rem;font-size:.9rem}
+.menu-toggle{display:none;background:none;border:0;color:var(--nisan);font:inherit;cursor:pointer}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;
+  background:radial-gradient(120% 80% at 70% 10%,#1d4640 0%,var(--noc) 60%)}
+.hero-sky{position:absolute;inset:0;width:100%;height:100%}
+.hero-content{position:relative;z-index:2;padding-bottom:clamp(4rem,12vh,8rem);padding-top:9rem}
+.hero .ayah{font-family:var(--display);color:var(--zlato);font-size:1.15rem;margin-bottom:1.6rem;opacity:0;animation:rise 1.4s .3s forwards}
+.hero h1{font-size:clamp(2.7rem,7vw,5.6rem);max-width:15ch;opacity:0;animation:rise 1.6s .6s forwards}
+.hero p.lead{margin-top:1.6rem;opacity:0;animation:rise 1.6s .9s forwards}
+.hero-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.4rem;opacity:0;animation:rise 1.6s 1.1s forwards}
+.hero-phone{position:absolute;right:max(1.5rem,calc((100% - var(--max))/2));bottom:clamp(4rem,12vh,8rem);z-index:2;text-align:right;opacity:0;animation:rise 1.6s 1.4s forwards}
+.hero-phone small{display:block;color:var(--magla);font-size:.85rem}
+.hero-phone a{font-family:var(--display);font-size:1.6rem;text-decoration:none}
+.pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7fd1a8;margin-right:.45rem;box-shadow:0 0 0 0 rgba(127,209,168,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(127,209,168,0)}100%{box-shadow:0 0 0 0 rgba(127,209,168,0)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+#traveler{offset-path:path("M -40 610 C 300 560, 520 640, 820 590 S 1300 540, 1500 575");offset-rotate:auto;animation:travel 14s 1.2s cubic-bezier(.45,.05,.4,1) infinite}
+@keyframes travel{0%{offset-distance:0%;opacity:0}6%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
+.twinkle{animation:tw 5s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+
+/* ---------- uvodni citat ---------- */
+.intro{border-top:1px solid rgba(194,162,103,.18)}
+.intro .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.intro blockquote{font-family:var(--display);font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.35}
+.intro blockquote cite{display:block;font-family:var(--body);font-style:normal;font-size:.95rem;color:var(--zlato);margin-top:1rem}
+.intro p + p{margin-top:1.1rem}
+
+/* ---------- usluge ---------- */
+.services{background:var(--cempres)}
+.svc-list{display:grid;grid-template-columns:repeat(2,1fr);gap:0 4rem;margin-top:3rem}
+.svc{display:grid;grid-template-columns:52px 1fr;gap:1.2rem;padding:2rem 0;border-top:1px solid rgba(238,240,236,.1)}
+.svc svg{width:40px;height:40px;stroke:var(--zlato);fill:none;stroke-width:1.3}
+.svc p{color:var(--magla);font-size:1rem}
+
+/* ---------- mapa prevoza ---------- */
+.route .wrap{display:grid;grid-template-columns:minmax(280px,.8fr) 1.4fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.picker{display:grid;gap:1.1rem;margin-top:2rem}
+.picker label{font-size:.88rem;color:var(--magla);display:block;margin-bottom:.35rem}
+.picker select{width:100%;appearance:none;background:var(--cempres) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c2a267' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 1rem center;color:var(--nisan);font:400 1.05rem var(--body);padding:.9rem 2.6rem .9rem 1rem;border:1px solid rgba(238,240,236,.16);border-radius:10px;cursor:pointer}
+.picker select:hover{border-color:var(--zlato-tamno)}
+.trip{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.8rem;padding-top:1.6rem;border-top:1px solid rgba(238,240,236,.1)}
+.trip b{display:block;font-family:var(--display);font-weight:400;font-size:2rem;color:var(--zlato);line-height:1.1}
+.trip span{font-size:.88rem;color:var(--magla)}
+.trip-note{font-size:.85rem;color:var(--magla);margin-top:1rem}
+.map-frame{position:relative;background:radial-gradient(90% 80% at 50% 40%,#173a34,var(--noc));border:1px solid rgba(194,162,103,.18);border-radius:22px;overflow:hidden}
+#map{width:100%;height:auto}
+#map .city circle{fill:var(--magla);transition:fill .3s,r .3s}
+#map .city text{fill:var(--magla);font:400 15px var(--body);transition:fill .3s}
+#map .city.on circle{fill:var(--zlato)}
+#map .city.on text{fill:var(--nisan);font-weight:500}
+#map .country{text-anchor:middle;fill:rgba(159,178,171,.3);font:400 22px var(--display);letter-spacing:.3em}
+#routePath{fill:none;stroke:var(--zlato);stroke-width:2.2;stroke-linecap:round}
+#routeGlow{fill:none;stroke:var(--zlato);stroke-width:10;opacity:.12;stroke-linecap:round}
+.car-light{fill:#fff8e6}
+
+/* ---------- koraci ---------- */
+.steps{background:var(--cempres)}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:1.5rem;margin-top:3.5rem;list-style:none}
+.timeline::before{content:"";position:absolute;top:22px;left:0;right:0;height:1px;background:rgba(238,240,236,.14)}
+.timeline .fill{position:absolute;top:22px;left:0;height:1px;width:0;background:var(--zlato);transition:width 2.4s cubic-bezier(.3,.6,.2,1)}
+.timeline.seen .fill{width:100%}
+.timeline li{position:relative}
+.timeline .num{position:relative;z-index:1;width:45px;height:45px;border-radius:50%;display:grid;place-items:center;background:var(--cempres);border:1px solid var(--zlato);color:var(--zlato);font-family:var(--display);font-size:1.1rem;margin-bottom:1.3rem}
+.timeline h3{font-size:1.2rem}
+.timeline p{font-size:.95rem;color:var(--magla)}
+
+/* ---------- o nama ---------- */
+.about .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2.5rem,6vw,6rem)}
+.about-text p + p{margin-top:1.1rem}
+.register{background:linear-gradient(160deg,var(--cempres-2),var(--cempres));border:1px solid rgba(194,162,103,.28);border-radius:22px;padding:2.2rem;align-self:start;position:sticky;top:110px}
+.register h3{color:var(--zlato);margin-bottom:1.4rem}
+.register dl{display:grid;gap:1rem}
+.register dt{font-size:.82rem;color:var(--magla)}
+.register dd{font-size:1.02rem}
+.register dd.id{font-family:var(--display);font-size:1.75rem;letter-spacing:.08em;color:var(--nisan)}
+.register .actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
+.register .btn{font-size:.9rem;padding:.7rem 1.15rem}
+dialog{margin:auto;border:0;border-radius:14px;padding:0;background:#fff;max-width:min(760px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(5,14,12,.85);backdrop-filter:blur(4px)}
+dialog img{width:100%;height:auto}
+dialog .close{position:absolute;top:.6rem;right:.6rem;background:var(--noc);color:var(--nisan);border:0;border-radius:999px;padding:.4rem .9rem;cursor:pointer;font:500 .9rem var(--body)}
+dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+
+.team-title{margin-top:3rem;color:var(--zlato)}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:1.4rem}
+.member .ph{position:relative;padding:6px 0 0 6px}
+.member .ph::before{content:"";position:absolute;left:0;top:0;width:62%;height:78%;border-top:3px solid var(--zlato);border-left:3px solid var(--zlato)}
+.member img{position:relative;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;filter:saturate(.85)}
+.member figcaption{padding-top:1rem}
+.member h4{font:400 1.3rem/1.2 var(--display);color:var(--zlato);margin-bottom:.35rem}
+.member figcaption p{font-size:.95rem;margin-top:0}
+.member figcaption .lang{color:var(--magla);font-size:.88rem;margin-top:.2rem}
+.member a{display:inline-block;margin-top:.5rem;color:var(--nisan);text-decoration:none;border-bottom:1px solid rgba(194,162,103,.5)}
+@media (max-width:420px){.team{gap:1rem}.member h4{font-size:1.1rem}}
+/* ---------- austrija ---------- */
+.austria{background:var(--cempres)}
+.austria .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.austria ul{list-style:none;display:grid;gap:.9rem;margin-top:1.5rem}
+.austria li{padding-left:1.6rem;position:relative;color:var(--magla)}
+.austria li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:8px;transform:rotate(45deg);border:1px solid var(--zlato)}
+.austria li strong{color:var(--nisan);font-weight:500}
+
+/* ---------- ispraćaji ---------- */
+.farewell-list{list-style:none;margin-top:3rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem 3rem}
+.farewell-list li{border-top:1px solid rgba(194,162,103,.3);padding-top:1.4rem}
+.farewell-list time{font-size:.85rem;color:var(--zlato)}
+.farewell-list h3{font-size:1.3rem;margin:.4rem 0}
+.farewell-list p{font-size:.95rem;color:var(--magla)}
+.farewell .more{margin-top:3rem}
+.docs{background:linear-gradient(180deg,var(--noc),var(--cempres) 60%,var(--noc))}
+.docs-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);margin-top:3rem}
+.docs-col h3{color:var(--zlato);padding-bottom:.8rem;border-bottom:1px solid rgba(194,162,103,.3)}
+.docs-col ul{list-style:none;margin-top:1.2rem;display:grid;gap:1rem}
+.docs-col li{position:relative;padding-left:1.7rem;line-height:1.6}
+.docs-col li::before{content:"";position:absolute;left:0;top:.55em;width:.6rem;height:.6rem;border:1px solid var(--zlato);transform:rotate(45deg)}
+.docs-send{margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(194,162,103,.2);display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between}
+.docs-send p{color:var(--magla)}
+.docs-send .btn{white-space:normal;text-align:center;overflow-wrap:anywhere}
+.tl-link{color:var(--zlato);white-space:nowrap}
+@media (max-width:760px){.docs-grid{grid-template-columns:1fr}}
+.farewell-list a{color:var(--zlato);text-decoration:none;font-size:.95rem;display:inline-block;margin-top:.6rem;border-bottom:1px solid rgba(194,162,103,.4)}
+@media (max-width:600px){
+  #map .city text{font-size:34px;display:none}
+  #map .city.on text{display:block}
+  #map .city circle{r:8px}
+  #map .country{display:none}
+}
+@media (max-width:960px){.farewell-list{grid-template-columns:1fr}}
+/* ---------- poruka ---------- */
+.message{text-align:center;position:relative;overflow:hidden}
+.message .rosette{position:absolute;left:50%;top:50%;width:620px;height:620px;transform:translate(-50%,-50%);opacity:.07;stroke:var(--zlato);fill:none;animation:spin 140s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.message .arabic{font-size:clamp(1.8rem,4vw,2.6rem);color:var(--zlato);font-family:"Amiri","Traditional Arabic","Times New Roman",serif;margin-bottom:1rem}
+.message h2{max-width:22ch;margin-inline:auto}
+.message p{margin:1rem auto 0;color:var(--magla)}
+
+/* ---------- kontakt ---------- */
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem)}
+.lines{display:grid;gap:1.6rem;margin-top:2rem}
+.line small{display:block;color:var(--magla);font-size:.88rem}
+.line a,.line span{font-family:var(--display);font-size:1.55rem;text-decoration:none}
+.line a:hover{color:var(--zlato)}
+.contact-card{background:var(--cempres);border-radius:22px;padding:2.2rem;border:1px solid rgba(238,240,236,.08)}
+.contact-card p{color:var(--magla)}
+.contact-card .btn{margin-top:1.5rem}
+
+footer{border-top:1px solid rgba(194,162,103,.18);padding:2.5rem 0;color:var(--magla);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+
+/* otkrivanje pri skrolanju: samo za mapu i vremensku liniju, ostalo miruje */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 1.1s,transform 1.1s}
+.reveal.seen{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .nav ul{display:none}
+  .nav ul.open{display:flex;flex-direction:column;position:absolute;top:78px;left:0;right:0;background:var(--noc);padding:1.5rem;gap:1.2rem;border-bottom:1px solid rgba(194,162,103,.2)}
+  .menu-toggle{display:block}
+  .nav .btn{display:none}
+  .intro .wrap,.route .wrap,.about .wrap,.austria .wrap,.contact .wrap{grid-template-columns:1fr}
+  .svc-list{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr;gap:2rem}
+  .timeline::before,.timeline .fill{left:22px;top:0;bottom:0;width:1px;height:auto}
+  .timeline .fill{height:0}
+  .timeline.seen .fill{width:1px;height:100%;transition:height 2.4s}
+  .timeline li{display:grid;grid-template-columns:45px 1fr;gap:1.2rem}
+  .timeline .num{margin:0}
+  .register{position:static}
+  .hero-phone{position:relative;right:auto;bottom:auto;text-align:left;margin:0 1.5rem 3rem}
+  .hero{align-items:end;grid-auto-flow:row}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero *{opacity:1!important}
+  .reveal{opacity:1;transform:none}
+  #traveler{display:none}
+}
+
+.obit-cta .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.obit-mini{text-decoration:none;container-type:inline-size;width:100%;max-width:560px;margin-inline:auto;aspect-ratio:297/210;background:#1d7a32;display:flex;flex-direction:column;color:#141414;font-family:"Noto Serif","Times New Roman",serif;box-shadow:0 40px 80px -40px rgba(0,0,0,.8);transform:rotate(-1.2deg)}
+.obit-mini .bd{flex:none;display:flex;align-items:center;justify-content:center;gap:2.4cqw;color:#fff;font-weight:700;text-align:center}
+.obit-mini .mtop{height:7.2cqw;font-size:2.9cqw}
+.obit-mini .mbot{height:6.4cqw;font-size:2.35cqw}
+.obit-mini .mbot::before,.obit-mini .mbot::after{content:"";width:9cqw;border-top:.2cqw solid rgba(255,255,255,.85)}
+.obit-mini .pp{flex:1;min-height:0;background:#fff;margin:0 2.2cqw;padding:1.3cqw}
+.obit-mini .ls{height:100%;border:.35cqw solid #1d7a32;padding:2cqw 2.6cqw 1.8cqw;display:flex;flex-direction:column;justify-content:space-between}
+.obit-mini .gl{display:grid;grid-template-columns:16.5cqw 1fr 16.5cqw;gap:2cqw;align-items:start}
+.obit-mini .fb{aspect-ratio:4/5;border:.45cqw solid #1d7a32;background:linear-gradient(#e9efeb,#d9e3dc);display:grid;place-items:end center;overflow:hidden}
+.obit-mini .fb svg{width:78%;color:#b9c8bf}
+.obit-mini .sr{text-align:center;display:flex;flex-direction:column;align-items:center}
+.obit-mini .mj{width:6.4cqw;height:6.4cqw;color:#1d7a32}
+.obit-mini .ar{font-family:"Amiri",serif;font-weight:700;color:#1d7a32;font-size:4.3cqw;line-height:1.6}
+.obit-mini .rh{font-style:italic;font-weight:500;color:#1d7a32;font-size:1.75cqw;letter-spacing:.06em;margin-top:.6cqw}
+.obit-mini .in{font-weight:600;font-size:1.85cqw;line-height:1.4;margin:1cqw auto 0;max-width:50cqw}
+.obit-mini .lg{width:16.5cqw;height:auto;justify-self:end}
+.obit-mini .tj{text-align:center}
+.obit-mini .nm{font-weight:800;color:#1d2b5c;font-size:4.9cqw;line-height:1.1}
+.obit-mini .yr{font-weight:800;color:#1d2b5c;font-size:3.8cqw;line-height:1.15;margin-top:.3cqw}
+.obit-mini .tx{font-weight:600;font-size:2cqw;line-height:1.42;margin:.9cqw auto 0;max-width:none}
+.obit-mini .mo{font-weight:500;font-size:1.85cqw;line-height:1.45;text-align:justify;text-align-last:left;max-width:none}
+.obit-mini .mo b{font-weight:800;margin-right:.4em}
+@media (prefers-reduced-motion:no-preference){.obit-mini{transition:transform .6s cubic-bezier(.2,.8,.2,1)}.obit-mini:hover{transform:rotate(0)}}
+@media (max-width:960px){.obit-cta .wrap{grid-template-columns:1fr}}
+/* ---------- kako brinemo: fotografije s diskretnim pokretom ---------- */
+.care .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5vw,5rem)}
+.care-head{grid-column:1/-1;margin-bottom:1rem}
+.care-media{position:sticky;top:110px;height:min(72vh,640px);border-radius:22px;overflow:hidden;border:1px solid rgba(194,162,103,.25);background:var(--cempres)}
+.care-media figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.4s ease}
+.care-media figure.on{opacity:1}
+.care-media img{width:100%;height:100%;object-fit:cover;filter:grayscale(.55) brightness(.62) contrast(1.08);transform:scale(1.12);transition:transform 9s cubic-bezier(.2,.6,.2,1)}
+.care-media figure.on img{transform:scale(1.02)}
+.care-media figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,29,26,.15),rgba(11,29,26,.75)),linear-gradient(90deg,rgba(18,48,43,.45),transparent);mix-blend-mode:multiply}
+.care-media figcaption{position:absolute;left:1.6rem;bottom:1.4rem;right:1.6rem;z-index:1;font-family:var(--display);font-size:1.35rem;color:var(--nisan)}
+.care-media figcaption small{display:block;font:400 .85rem var(--body);color:var(--zlato);margin-bottom:.3rem}
+.care-media .frame{position:absolute;inset:14px;border:1px solid rgba(194,162,103,.35);border-radius:14px;z-index:2;pointer-events:none}
+.care-steps{position:relative;padding-left:2.2rem}
+.care-steps::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(238,240,236,.12)}
+.care-steps .line{position:absolute;left:0;top:0;width:1px;height:100%;background:var(--zlato);transform-origin:top;transform:scaleY(0)}
+.care-step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.32;transition:opacity .8s}
+.care-step.on{opacity:1}
+.care-step .n{font-family:var(--display);color:var(--zlato);font-size:1rem}
+.care-step h3{font-size:clamp(1.7rem,3vw,2.3rem);margin:.4rem 0 .8rem}
+.care-step>p{color:var(--magla)}
+.care-step ul{list-style:none;margin-top:1.3rem;display:grid;gap:.7rem}
+.care-step li{padding-left:1.5rem;position:relative}
+.care-step li::before{content:"";position:absolute;left:0;top:.68em;width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--zlato)}
+.care-step li small{display:block;color:var(--magla);font-size:.88rem}
+.care-step .mob{display:none}
+@media (max-width:960px){
+  .care .wrap{grid-template-columns:1fr}
+  .care-media{display:none}
+  .care-step{min-height:0;opacity:1;padding:1.5rem 0}
+  .care-step .mob{display:block;border-radius:16px;overflow:hidden;margin-bottom:1.2rem;aspect-ratio:16/10}
+  .care-step .mob img{width:100%;height:100%;object-fit:cover;filter:grayscale(.55) brightness(.7)}
+}
+@media (prefers-reduced-motion:reduce){.care-media img{transform:none!important}.care-steps .line{transform:none}}
+</style>
+</head>
+<body>
+
+<!-- NAVIGACIJA -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="EMANET Bestattung, početak stranice">
+      <img class="brand-znak" src="assets/bestattung-znak.svg" alt="" width="46" height="46"><span class="brand-word"><span class="bw">BEST<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M1.5 24 10 1.5 18.5 24" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linejoin="miter"/><path d="M10 13 14.4 24H5.6Z" fill="#3f9b3a"/></svg>TTUNG</span><span class="bb">POGREBNO DRUŠTVO</span></span>
+    </a>
+    <button class="menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="menu">Meni</button>
+    <ul id="menu">
+      <li><a href="#usluge">Usluge</a></li>
+      <li><a href="#prevoz">Prevoz</a></li>
+      <li><a href="#kako-radimo">Kako radimo</a></li>
+      <li><a href="posmrtnice.html">Posmrtnice</a></li>
+      <li><a href="#o-nama">O nama</a></li>
+      <li><a href="#ispracaji">Sjećanja</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="btn" href="#kontakt">Pozovite nas</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO: noćni horizont i jedno svjetlo koje putuje kući -->
+<section class="hero" aria-label="Uvod">
+  <svg class="hero-sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="moonGlow"><stop offset="0" stop-color="#f3e6c4" stop-opacity=".35"/><stop offset="1" stop-color="#f3e6c4" stop-opacity="0"/></radialGradient>
+      <radialGradient id="carGlow"><stop offset="0" stop-color="#fff3d1" stop-opacity=".95"/><stop offset=".35" stop-color="#e8c987" stop-opacity=".35"/><stop offset="1" stop-color="#e8c987" stop-opacity="0"/></radialGradient>
+      <linearGradient id="hill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0f2925"/><stop offset="1" stop-color="#081614"/></linearGradient>
+    </defs>
+    <g fill="#eef0ec">
+      <circle class="twinkle" cx="180" cy="120" r="1.2"/><circle cx="320" cy="210" r=".9"/><circle class="twinkle" cx="460" cy="90" r="1"/>
+      <circle cx="610" cy="170" r="1.3"/><circle class="twinkle" cx="760" cy="60" r=".8" style="animation-delay:1.5s"/><circle cx="890" cy="240" r="1"/>
+      <circle cx="1240" cy="300" r="1"/><circle class="twinkle" cx="1340" cy="150" r="1.2" style="animation-delay:2.5s"/><circle cx="80" cy="300" r=".9"/>
+      <circle cx="540" cy="330" r=".8"/><circle class="twinkle" cx="980" cy="120" r="1" style="animation-delay:.8s"/><circle cx="1400" cy="380" r=".8"/>
+    </g>
+    <!-- mlađak -->
+    <circle cx="1120" cy="190" r="120" fill="url(#moonGlow)"/>
+    <path d="M1150 130a62 62 0 1 0 0 120a50 50 0 1 1 0-120z" fill="#f0e3c2"/>
+    <!-- brda i čempresi -->
+    <path d="M0 640 C 220 560 420 600 620 570 S 1000 520 1200 560 S 1400 560 1440 545 V900 H0Z" fill="#102b27" opacity=".7"/>
+    <path d="M0 700 C 260 640 520 690 760 660 S 1180 620 1440 650 V900 H0Z" fill="url(#hill)"/>
+    <g fill="#081614">
+      <path d="M215 690 q8-60 0-110 q-8 50 0 110z"/><path d="M232 688 q6-45 0-80 q-6 35 0 80z"/>
+      <path d="M1290 650 q9-70 0-125 q-9 55 0 125z"/><path d="M1310 648 q6-48 0-86 q-6 38 0 86z"/>
+    </g>
+    <!-- put -->
+    <path d="M -40 610 C 300 560, 520 640, 820 590 S 1300 540, 1500 575" fill="none" stroke="#c2a267" stroke-opacity=".28" stroke-width="1.2" stroke-dasharray="2 9"/>
+    <g id="traveler"><circle r="34" fill="url(#carGlow)"/><circle r="3" fill="#fff8e6"/></g>
+  </svg>
+
+  <div class="wrap hero-content">
+    <p class="ayah">Pogrebno društvo EMANET, servis 0–24 h, Austrija i BiH</p>
+    <h1>Dostojanstveno ih vraćamo kući.</h1>
+    <p class="lead">Prevoz preminulih iz Austrije i zemalja EU u Bosnu i Hercegovinu i regiju. Preuzimamo papirologiju, gasul, ukopno mjesto i dženazu, da vi možete biti uz svoje.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#kontakt">Kontaktirajte nas, dan i noć</a>
+      <a class="btn ghost" href="#prevoz">Pogledajte put prevoza</a>
+    </div>
+  </div>
+  <div class="hero-phone">
+    <small><span class="pulse" aria-hidden="true"></span>Dežurni broj, 24 sata</small>
+    <a href="tel:+436604834909">+43 660 483 49 09</a>
+  </div>
+</section>
+
+<!-- UVOD -->
+<section class="section intro">
+  <div class="wrap">
+    <blockquote>
+      „Svaka duša će smrt okusiti.“
+      <cite>Kur'an, Ali Imran, 185</cite>
+    </blockquote>
+    <div>
+      <p>Smrt dolazi onda kada joj se najmanje nadamo. U tim trenucima porodici je najteže, a pred njom je mnogo obaveza: dokumenti, dozvole, prevoz preko granica, mjesto ukopa.</p>
+      <p>Pogrebno društvo EMANET d.o.o. Sapna stoji vam na raspolaganju da sve to preuzme na sebe, s poštovanjem prema preminulom i prema vjerskim propisima, kako biste se vi mogli posvetiti oproštaju.</p>
+    </div>
+  </div>
+</section>
+
+<!-- USLUGE -->
+<section class="section services" id="usluge">
+  <div class="wrap">
+    <h2>Šta radimo za vas</h2>
+    <p class="lead">Jedan poziv, i od tog trenutka brinemo o svemu do posljednjeg rastanka.</p>
+    <div class="svc-list">
+      <article class="svc">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 4h15l7 7v25H10z"/><path d="M25 4v7h7M15 18h12M15 24h12M15 30h8"/></svg>
+        <div><h3>Kompletna papirologija</h3><p>Smrtni list, dozvole za prevoz, Leichenpass i sva dokumentacija u Austriji i BiH, u najkraćem roku.</p></div>
+      </article>
+      <article class="svc">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 26h28l4-6-6-6H12l-4 6H4z"/><circle cx="12" cy="29" r="3"/><circle cx="28" cy="29" r="3"/><path d="M14 14v6h10"/></svg>
+        <div><h3>Prevoz umrlih</h3><p>Savremena, klimatizovana vozila namijenjena isključivo prevozu preminulih islamske vjeroispovijesti.</p></div>
+      </article>
+      <article class="svc">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c-6 8-9 12-9 17a9 9 0 0 0 18 0c0-5-3-9-9-17z"/><path d="M16 24a4 4 0 0 0 4 4"/></svg>
+        <div><h3>Gasul i opremanje</h3><p>Vjersko kupanje i opremanje u ćefine, uz poštovanje šerijatskih propisa.</p></div>
+      </article>
+      <article class="svc">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 36V14a6 6 0 0 1 12 0v22"/><path d="M10 36h20M20 4v4"/></svg>
+        <div><h3>Ukopno mjesto</h3><p>Dogovor s mezarjem i džematom, obezbjeđenje ukopnog mjesta u BiH ili na islamskim mezarjima u Austriji.</p></div>
+      </article>
+      <article class="svc">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="5" width="26" height="30" rx="1"/><path d="M13 13h14M13 19h14M13 25h9"/></svg>
+        <div><h3>Posmrtnice</h3><p>Izrada i objava posmrtnica i obavještenja za porodicu, prijatelje i džemat.</p></div>
+      </article>
+      <article class="svc">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l4.5 6.5L32 12l-4.5 6.5L28 26l-8-3-8 3 .5-7.5L8 12l7.5-1.5z"/></svg>
+        <div><h3>Dženaza-namaz</h3><p>Organizacija dženaze uz saradnju s imamima Islamske zajednice u Austriji (IGGÖ) i u BiH.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PREVOZ: interaktivna mapa -->
+<!-- KAKO BRINEMO: fotografije se smjenjuju dok čitate korake -->
+<section class="section care" id="kako-radimo">
+  <div class="wrap">
+    <div class="care-head">
+      <h2>Kako brinemo</h2>
+      <p class="lead">Od vašeg poziva do ukopa. Svaki korak vodi naš tim, a vi ste stalno obaviješteni.</p>
+    </div>
+    <div class="care-media" aria-hidden="true"><span class="frame"></span><figure data-i="0" class=on><img src="assets/foto/papiri.jpg" alt="Dokumenti na stolu dok ih službenica pregleda"><figcaption><small>1 / 4</small>Papirologija</figcaption></figure><figure data-i="1"><img src="assets/foto/cefini.jpg" alt="Bijelo pamučno platno"><figcaption><small>2 / 4</small>Gasul i opremanje</figcaption></figure><figure data-i="2"><img src="assets/foto/put.jpg" alt="Autoput u sumrak"><figcaption><small>3 / 4</small>Prevoz</figcaption></figure><figure data-i="3"><img src="assets/foto/mezarje.jpg" alt="Bijeli nišani na mezarju iznad Sarajeva" style="object-position:center 80%"><figcaption><small>4 / 4</small>Ukopno mjesto i dženaza</figcaption></figure></div>
+    <div class="care-steps"><span class="line" id="careLine"></span>
+      <article class="care-step" data-i="0">
+        <div class="mob"><img src="assets/foto/papiri.jpg" alt="Dokumenti na stolu dok ih službenica pregleda" loading="lazy"></div>
+        <span class="n">1 / 4, Papirologija</span>
+        <h3>Kompletna dokumentacija</h3>
+        <p>Sve dokumente u Austriji i BiH pribavljamo mi, najčešće za 24 do 72 sata. Porodica ne mora obilaziti urede.</p>
+        <ul><li>Potvrda o smrti<small>od ljekara ili bolnice</small></li><li>Izvod iz matične knjige umrlih<small>Sterbeurkunde, kod matičnog ureda</small></li><li>Leichenpass<small>međunarodni pasoš za prevoz umrlog</small></li><li>Dozvola za ukop<small>u mjestu ukopa</small></li></ul>
+      </article>
+      <article class="care-step" data-i="1">
+        <div class="mob"><img src="assets/foto/cefini.jpg" alt="Bijelo pamučno platno" loading="lazy"></div>
+        <span class="n">2 / 4, Gasul i opremanje</span>
+        <h3>S poštovanjem i u tišini</h3>
+        <p>Vjersko kupanje obavljaju osobe istog spola kao preminuli, prema šerijatskim propisima i uz potpunu diskreciju.</p>
+        <ul><li>Abdest i gasul<small>čistom vodom, neparan broj puta</small></li><li>Ćefini<small>tri dijela za muškarce, pet za žene</small></li><li>Mirisi<small>kafur i misk, po sunnetu</small></li><li>Prisustvo porodice<small>uz dogovor s našim timom</small></li></ul>
+      </article>
+      <article class="care-step" data-i="2">
+        <div class="mob"><img src="assets/foto/put.jpg" alt="Autoput u sumrak" loading="lazy"></div>
+        <span class="n">3 / 4, Prevoz</span>
+        <h3>Put kući</h3>
+        <p>Savremena, klimatizovana vozila namijenjena isključivo prevozu preminulih islamske vjeroispovijesti, direktno do mjesta ukopa.</p>
+        <ul><li>Preuzimanje<small>iz bolnice, doma ili od pogrebnog društva</small></li><li>Granični prelazi<small>dokumenti uredni, porodica ne čeka</small></li><li>Cijelim putem klimatizovano<small>od Beča do Sapne oko 10 sati vožnje</small></li><li>Dolazak<small>direktno do džemata i porodice</small></li></ul>
+      </article>
+      <article class="care-step" data-i="3">
+        <div class="mob"><img src="assets/foto/mezarje.jpg" alt="Bijeli nišani na mezarju iznad Sarajeva" loading="lazy"></div>
+        <span class="n">4 / 4, Ukopno mjesto i dženaza</span>
+        <h3>Posljednji rastanak</h3>
+        <p>Dogovaramo sve s mezarjem i džematom, u Bosni i Hercegovini ili na islamskim mezarjima u Austriji.</p>
+        <ul><li>Dogovor s džematom<small>i mezarjem u mjestu ukopa</small></li><li>Priprema mjesta<small>prema željama porodice</small></li><li>Termin dženaze i posmrtnica<small>uz imama, objava na vrijeme</small></li><li>Dženaza-namaz i ukop<small>porodica je samo uz svoje</small></li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section route" id="prevoz">
+  <div class="wrap">
+    <div>
+      <h2>Put kući</h2>
+      <p class="lead">Odaberite odakle i kuda. Prikazat ćemo vam put i okvirno trajanje prevoza.</p>
+      <form class="picker" onsubmit="return false">
+        <div><label for="from">Polazište</label><select id="from"></select></div>
+        <div><label for="to">Odredište</label><select id="to"></select></div>
+      </form>
+      <div class="trip" aria-live="polite">
+        <div><b id="km">–</b><span>kilometara cestom, okvirno</span></div>
+        <div><b id="hrs">–</b><span>sati vožnje, okvirno</span></div>
+      </div>
+      <p class="trip-note">Papirologiju za prevoz najčešće završavamo za 24 do 72 sata, zavisno od zemlje i dana u sedmici.</p>
+      <a class="btn" id="askRoute" href="#kontakt" style="margin-top:1.6rem">Zatražite prevoz na ovoj relaciji</a>
+    </div>
+    <div class="map-frame reveal">
+      <svg id="map" viewBox="0 0 880 820" role="img" aria-label="Mapa prevoza od odabranog polazišta do odredišta">
+        <defs>
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#eef0ec" opacity=".08"/></pattern>
+          <radialGradient id="carGlow2"><stop offset="0" stop-color="#fff3d1" stop-opacity=".9"/><stop offset="1" stop-color="#e8c987" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="880" height="820" fill="url(#dots)"/>
+        <g id="countries"></g>
+        <path id="routeGlow" d=""/>
+        <path id="routePath" d=""/>
+        <g id="cities"></g>
+        <g id="car" opacity="0"><circle r="22" fill="url(#carGlow2)"/><circle r="4" class="car-light"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- POSTUPAK: stvarni redoslijed koraka -->
+<section class="section steps" id="postupak">
+  <div class="wrap">
+    <h2>Kako teče postupak</h2>
+    <p class="lead">Od vašeg poziva do ukopa, svaki korak preuzimamo mi i o svakom vas obavještavamo.</p>
+    <ol class="timeline" id="timeline">
+      <span class="fill" aria-hidden="true"></span>
+      <li><span class="num">1</span><div><h3>Vaš poziv</h3><p>Javite nam se u bilo koje doba. Kažemo vam odmah šta je potrebno.</p></div></li>
+      <li><span class="num">2</span><div><h3>Dokumenti</h3><p>Pribavljamo smrtni list, dozvole i pasoš za prevoz umrlog. <a href="#dokumenti" class="tl-link">Pogledajte šta je potrebno</a></p></div></li>
+      <li><span class="num">3</span><div><h3>Gasul i ćefini</h3><p>Vjersko kupanje i opremanje prema propisima.</p></div></li>
+      <li><span class="num">4</span><div><h3>Prevoz</h3><p>Klimatizovanim vozilom, direktno do mjesta ukopa.</p></div></li>
+      <li><span class="num">5</span><div><h3>Dženaza i ukop</h3><p>Uz imama i džemat, na mjestu koje je porodica odabrala.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- DOKUMENTACIJA -->
+<section class="section docs" id="dokumenti">
+  <div class="wrap">
+    <h2>Dokumentacija za prevoz umrle osobe</h2>
+    <p class="lead">Da bismo prevoz obavili što prije, potrebni su sljedeći dokumenti. Ako nešto nedostaje, javite nam se, pomoći ćemo vam oko svakog koraka.</p>
+    <div class="docs-grid">
+      <div class="docs-col">
+        <h3>Dokumenti umrle osobe</h3>
+        <ul>
+          <li>Originalni pasoš umrle osobe.</li>
+          <li>Međunarodni izvod iz matične knjige rođenih i vjenčanih, na osnovu kojih se izdaje međunarodni izvod iz matične knjige umrlih <span lang="de">(Internationale Sterbeurkunde)</span>.</li>
+          <li>Potvrda ljekara mrtvozornika o uzroku smrti <span lang="de">(Todesbescheinigung)</span>.</li>
+          <li><span lang="de">Leichenpass</span>, međunarodna dozvola za prevoz umrle osobe iz Austrije u Bosnu i Hercegovinu.</li>
+        </ul>
+      </div>
+      <div class="docs-col">
+        <h3>Dokumenti iz BiH i od porodice</h3>
+        <ul>
+          <li>Potvrda o osiguranom grobnom mjestu, koju izdaje nadležno pogrebno društvo ili medžlis Islamske zajednice.</li>
+          <li>Potpisan zahtjev za izdavanje sprovodnice u ambasadi zemlje ukopa: Bosne i Hercegovine, Srbije, Crne Gore, Sjeverne Makedonije, Kosova i drugih.</li>
+          <li>Kopija pasoša bližeg člana porodice umrle osobe.</li>
+          <li>Potpisana ili ovjerena punomoć za preuzimanje iz bolnice i prevoz umrle osobe.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="docs-send">
+      <p>Dokumente možete poslati i e-mailom.</p>
+      <a class="btn" href="mailto:ishak.ahmetovic@gmail.com?subject=Dokumenti%20za%20prevoz">Pošaljite dokumente: ishak.ahmetovic@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- O NAMA -->
+<section class="section about" id="o-nama">
+  <div class="wrap">
+    <div class="about-text">
+      <h2>O nama</h2>
+      <p>Društvo za pogrebne usluge EMANET d.o.o. Sapna registrovano je u maju 2017. godine u Federaciji Bosne i Hercegovine, pri sudu u Tuzli.</p>
+      <p>Naš zadatak je da porodici olakšamo najteže dane: preuzimamo administraciju i svu potrebnu papirologiju, obezbjeđujemo ukopno mjesto, gasul (vjersko kupanje), posmrtnice i prevoz do mjesta ukopa, kako u Bosni i Hercegovini tako i u dijaspori, posebno u Austriji i ostalim zemljama Evropske unije.</p>
+      <p>EMANET ima svoju ispostavu i blisku saradnju s partnerskim pogrebnim društvima (Bestattung) u Beču i drugim gradovima Austrije. Zajedno u najkraćem roku završavamo dokumentaciju za prevoz preminulih u Bosnu i Hercegovinu, Hrvatsku, Srbiju (Sandžak), Crnu Goru, Sjevernu Makedoniju i na Kosovo.</p>
+      <p>Prevoz obavljamo savremenim, klimatizovanim vozilima namijenjenim isključivo za tu svrhu, i to samo za preminule islamske vjeroispovijesti.</p>
+      <p>U saradnji s pogrebnim društvima u Austriji obavljamo i prevoz i ukop na islamskim mezarjima u Republici Austriji, uključujući dženaza-namaz uz imame Islamske zajednice u Austriji.</p>
+      <h3 class="team-title">Ljudi uz vas</h3>
+      <div class="team">
+        <figure class="member">
+          <div class="ph"><img src="assets/tim/ishak-ahmetovic.jpg" alt="Ishak ef. Ahmetović" width="449" height="654" loading="lazy"></div>
+          <figcaption>
+            <h4>Ishak ef. Ahmetović</h4>
+            <p>Imam i islamski duhovni savjetnik, predvodi dženaza-namaz.</p>
+            <p class="lang">Govori bosanski, njemački, arapski i slovenski.</p>
+            <a href="tel:+436505312558">+43 650 531 25 58</a>
+          </figcaption>
+        </figure>
+        <figure class="member">
+          <div class="ph"><img src="assets/tim/manuela-manour.jpg" alt="Mag. Manuela J. Manour" width="448" height="654" loading="lazy"></div>
+          <figcaption>
+            <h4>Mag. Manuela J. Manour</h4>
+            <p>Suvlasnica (Gesellschafterin), vodi pravne poslove.</p>
+            <p class="lang">Partnersko pogrebno društvo u Beču.</p>
+            <a href="tel:+4312923661">+43 1 292 36 61</a>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="muted" style="margin-top:2rem">Kontaktirajte nas na vrijeme, jer niko ne zna kada će doći posljednji čas ovog dunjalučkog života.</p>
+    </div>
+
+    <aside class="register" aria-labelledby="regTitle">
+      <h3 id="regTitle">Podaci o registraciji</h3>
+      <dl>
+        <div><dt>Puni naziv</dt><dd>EMANET d.o.o. Sapna</dd></div>
+        <div><dt>Sjedište</dt><dd>Goduš bb, 75411 Sapna, Bosna i Hercegovina</dd></div>
+        <div><dt>Identifikacioni broj (UIO)</dt><dd class="id">210283390003</dd></div>
+        <div><dt>Upis u Jedinstveni registar obveznika indirektnih poreza</dt><dd>Rješenje br. 04/1-17-1-UPJR/1-3218-1/17 od 13. 6. 2017.</dd></div>
+        <div><dt>Uvjerenje</dt><dd>Br. 04/1-17-1-UPJR/1-3218-2/17, Banja Luka, 15. 6. 2017.</dd></div>
+        <div><dt>Vrsta registracije</dt><dd>Obavljanje vanjskotrgovinskog poslovanja</dd></div>
+        <div><dt>Izdao</dt><dd>Uprava za indirektno oporezivanje BiH</dd></div>
+      </dl>
+      <div class="actions">
+        <a class="btn" href="dokumenti/EMANET-profil-drustva.pdf" download>Preuzmite profil društva (PDF)</a>
+        <button class="btn ghost" id="openCert" type="button">Pogledajte uvjerenje</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<dialog id="certDialog" aria-label="Uvjerenje Uprave za indirektno oporezivanje">
+  <button class="close" id="closeCert" type="button">Zatvori</button>
+  <img src="assets/uvjerenje-uio.webp" alt="Uvjerenje UIO BiH o registraciji EMANET d.o.o. Sapna, identifikacioni broj 210283390003" width="1080" height="1500" loading="lazy">
+</dialog>
+
+<!-- AUSTRIJA -->
+<section class="section austria">
+  <div class="wrap">
+    <div>
+      <h2>Ukop u Austriji</h2>
+      <p class="lead">Ako porodica želi ukop u Austriji, s partnerskim Bestattung društvima organizujemo sve na licu mjesta.</p>
+    </div>
+    <ul>
+      <li><strong>Islamska mezarja</strong> u Beču i drugim gradovima Austrije</li>
+      <li><strong>Dženaza-namaz</strong> uz imame Islamske zajednice u Austriji</li>
+      <li><strong>Prevoz i ukop</strong> u saradnji s lokalnim pogrebnim društvima</li>
+      <li><strong>Razgovor na našem jeziku</strong>, od prvog poziva do ukopa</li>
+      <li><strong>Partner u Beču:</strong> Bestattung Hans Teufel, <a href="tel:+4312923661" style="color:var(--zlato)">+43 1 292 36 61</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ISPRAĆAJI: iz arhive stare stranice -->
+<!-- POSMRTNICE -->
+<section class="section obit-cta" id="posmrtnice">
+  <div class="wrap">
+    <div>
+      <h2>Posmrtnica za nekoliko minuta</h2>
+      <p class="lead">Zalijepite podatke koje je poslala porodica, poruku s WhatsAppa ili Vibera. Alat ih sam rasporedi u posmrtnicu, a vi je provjerite, preuzmete kao PDF ili objavite na stranici.</p>
+      <a class="btn" href="posmrtnice.html" style="margin-top:1.8rem">Napravite posmrtnicu</a>
+    </div>
+    <a class="obit-mini" href="posmrtnice.html" aria-label="Primjer posmrtnice, otvorite alat za izradu">
+      <div class="bd mtop">„SVI SMO ALLAHOVI I SVI SE NJEMU VRAĆAMO“</div>
+      <div class="pp"><div class="ls">
+        <div class="gl">
+          <div class="fb"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="8" fill="currentColor"/><path d="M4 40c0-9 7-15 16-15s16 6 16 15z" fill="currentColor"/></svg></div>
+          <div class="sr">
+            <svg class="mj" viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="20" r="14" fill="currentColor"/><circle cx="22" cy="17.5" r="12" fill="#fff"/><path fill="currentColor" d="m30 13 1.5 4.2 4.4.1-3.5 2.7 1.3 4.3-3.7-2.6-3.7 2.6 1.3-4.3-3.5-2.7 4.4-.1z"/></svg>
+            <div class="ar" lang="ar" dir="rtl">إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</div>
+            <div class="rh">Rahmetullahi alejhi rahmeten wasiaten</div>
+            <p class="in">Tužnim srcem javljamo džematlijama, svim prijateljima i poznanicima da je naš dragi</p>
+          </div>
+          <img class="lg" src="assets/emanet-logo-servis.png" alt="" width="466" height="368" loading="lazy">
+        </div>
+        <div class="tj">
+          <div class="nm">HODŽIĆ (MEHMEDA) HASAN</div>
+          <div class="yr">1951 – 2026</div>
+          <p class="tx">dana 3. 12. 2026. godine, u svojoj 75. godini života, u Beču preselio je na ahiret.</p>
+          <p class="tx">Dženaza će se obaviti u subotu, 5. 12. 2026. godine u 13:30 sati na mezarju Goduš u Sapni.</p>
+        </div>
+        <p class="mo"><b>Ožalošćeni:</b>supruga Fatima, sinovi Emir i Adnan, kćerka Amra, braća, sestre i ostala rodbina.</p>
+      </div></div>
+      <div class="bd mbot">Kontakt telefon za dženaze u Austriji: +43 650 531 25 58</div>
+    </a>
+    </div>
+  </div>
+</section>
+
+<section class="section farewell" id="ispracaji">
+  <div class="wrap">
+    <h2>Sjećanja na naše rahmetlije</h2>
+    <p class="lead">Ko su bili, po čemu ih pamtimo. Otvorite sjećanje i uputite dovu. Neka Allah dž.š. svima njima podari lijepi džennet.</p>
+    <ul class="farewell-list" id="sjecanjaList"></ul>
+    <a class="btn ghost more" href="posmrtnice.html#objavljene">Sve posmrtnice</a>
+  </div>
+</section>
+
+<!-- PORUKA -->
+<section class="section message">
+  <svg class="rosette" viewBox="0 0 200 200" aria-hidden="true" stroke-width=".6">
+    <g transform="translate(100 100)">
+      <rect x="-70" y="-70" width="140" height="140"/><rect x="-70" y="-70" width="140" height="140" transform="rotate(45)"/>
+      <rect x="-50" y="-50" width="100" height="100" transform="rotate(22.5)"/><rect x="-50" y="-50" width="100" height="100" transform="rotate(67.5)"/>
+      <circle r="30"/><circle r="92"/>
+    </g>
+  </svg>
+  <div class="wrap" style="position:relative">
+    <p class="arabic" lang="ar" dir="rtl">إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</p>
+    <h2>Allahu pripadamo i Njemu se vraćamo.</h2>
+    <p>Kur'an, El-Bekare, 156. Neka Allah dž.š. podari lijepu strpljivost svima koji su izgubili voljenu osobu.</p>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section class="section contact" id="kontakt">
+  <div class="wrap">
+    <div>
+      <h2>Tu smo kada nas trebate</h2>
+      <p class="lead">Javite nam se u bilo koje doba dana i noći. Razgovaramo bosanskim, njemačkim i drugim jezicima regije.</p>
+      <div class="lines">
+        <div class="line"><small>Austrija i EU, 0–24 h (WhatsApp, Viber)</small><a href="tel:+436505312558">+43 650 531 25 58</a><br><a href="tel:+436604834909">+43 660 483 49 09</a></div>
+        <div class="line"><small>Bosna i Hercegovina, 0–24 h</small><a href="tel:+38761732684">+387 61 732 684</a><br><a href="tel:+387603348999">+387 60 334 8999</a></div>
+        <div class="line"><small>E-mail</small><a href="mailto:ishak.ahmetovic@gmail.com">ishak.ahmetovic@gmail.com</a></div>
+        <div class="line"><small>Sjedište</small><span>Goduš bb, 75411 Sapna</span></div>
+      </div>
+    </div>
+    <div class="contact-card">
+      <h3>Pišite nam na WhatsApp</h3>
+      <p>Pošaljite ime preminulog, mjesto gdje se nalazi i mjesto ukopa. Javit ćemo vam se odmah s narednim koracima.</p>
+      <p style="margin-top:1rem">Ili na Viber: <a href="viber://chat?number=%2B436505312558">+43 650 531 25 58</a></p>
+      <a class="btn" id="waBtn" href="https://wa.me/436505312558" target="_blank" rel="noopener">Otvorite WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> EMANET d.o.o. Sapna. ID broj 210283390003.</span>
+    <span>Bestattung EMANET, pogrebno društvo. Servis 0–24 h. Fotografije: Unsplash.</span>
+  </div>
+</footer>
+
+<script>
+// --- navigacija
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), {passive:true});
+const menuBtn = document.getElementById('menuBtn'), menu = document.getElementById('menu');
+menuBtn.onclick = () => { const o = menu.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); };
+menu.querySelectorAll('a').forEach(a => a.onclick = () => { menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); });
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// --- uvjerenje
+const dlg = document.getElementById('certDialog');
+document.getElementById('openCert').onclick = () => dlg.showModal();
+document.getElementById('closeCert').onclick = () => dlg.close();
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+// --- otkrivanje pri skrolanju
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), {threshold:.3});
+document.querySelectorAll('.reveal, #timeline').forEach(el => io.observe(el));
+
+// --- mapa prevoza
+const CITIES = {
+  'Beč':[48.21,16.37,'o'], 'Graz':[47.07,15.44,'o'], 'Linz':[48.31,14.29,'o'], 'Salzburg':[47.80,13.04,'o'], 'Innsbruck':[47.27,11.39,'o'],
+  'Sapna':[44.49,19.00,'d'], 'Tuzla':[44.54,18.67,'d'], 'Zenica':[44.20,17.91,'d'], 'Sarajevo':[43.86,18.41,'d'], 'Bihać':[44.82,15.87,'d'], 'Mostar':[43.34,17.81,'d'],
+  'Zagreb':[45.81,15.98,'d'], 'Novi Pazar':[43.14,20.51,'d'], 'Podgorica':[42.44,19.26,'d'], 'Priština':[42.66,21.17,'d'], 'Skoplje':[42.00,21.43,'d']
+};
+const COUNTRIES = [['Austrija',46.85,13.2],['Hrvatska',45.25,14.4],['BiH',43.95,16.5],['Srbija',44.0,20.7],['Crna Gora',42.1,18.1],['Kosovo',42.3,20.6],['Makedonija',41.65,20.6]];
+const proj = (lat, lon) => [(lon - 10.6) * 72 + 40, (48.9 - lat) * 101 + 40];
+const NS = 'http://www.w3.org/2000/svg', el = (t, a) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); return n; };
+
+const gC = document.getElementById('countries');
+COUNTRIES.forEach(([n, la, lo]) => { const [x, y] = proj(la, lo); const t = el('text', {x, y, class:'country'}); t.textContent = n; gC.append(t); });
+
+const gCity = document.getElementById('cities'), nodes = {};
+const fromSel = document.getElementById('from'), toSel = document.getElementById('to');
+for (const [name, [la, lo, kind]] of Object.entries(CITIES)) {
+  const [x, y] = proj(la, lo);
+  const g = el('g', {class:'city'}); g.append(el('circle', {cx:x, cy:y, r:4.5}));
+  const right = ['Sapna','Novi Pazar','Priština','Skoplje'].includes(name) ? false : true;
+  const t = el('text', {x: right ? x + 10 : x - 10, y: y + 5, 'text-anchor': right ? 'start' : 'end'}); t.textContent = name; g.append(t);
+  gCity.append(g); nodes[name] = g;
+  (kind === 'o' ? fromSel : toSel).add(new Option(name, name));
+}
+toSel.value = 'Sapna';
+
+// udaljenost: zračna linija × 1,3 za cestu; prosjek 80 km/h s pauzama
+function haversine(a, b) {
+  const R = 6371, r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r;
+  const h = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+console.assert(Math.abs(haversine([48.21,16.37],[43.86,18.41]) - 510) < 20, 'Beč–Sarajevo zračno ~510 km');
+
+const path = document.getElementById('routePath'), glow = document.getElementById('routeGlow'), car = document.getElementById('car');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let raf;
+function countUp(node, to) {
+  if (reduce) { node.textContent = to; return; }
+  const t0 = performance.now();
+  (function f(t) { const p = Math.min(1, (t - t0) / 1600); node.textContent = Math.round(to * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(f); })(t0);
+}
+function draw() {
+  const A = CITIES[fromSel.value], B = CITIES[toSel.value];
+  const [x1, y1] = proj(A[0], A[1]), [x2, y2] = proj(B[0], B[1]);
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1;
+  const d = `M${x1} ${y1} Q${mx - dy * .2} ${my + dx * .2} ${x2} ${y2}`;
+  path.setAttribute('d', d); glow.setAttribute('d', d);
+  Object.values(nodes).forEach(n => n.classList.remove('on'));
+  nodes[fromSel.value].classList.add('on'); nodes[toSel.value].classList.add('on');
+
+  const km = Math.round(haversine(A, B) * 1.3 / 10) * 10;
+  countUp(document.getElementById('km'), km);
+  document.getElementById('hrs').textContent = Math.round(km / 80) + '–' + (Math.round(km / 80) + 2);
+
+  const msg = jezikDE ? `Selam, ich brauche Informationen zur Überführung auf der Strecke ${t(fromSel.value)} – ${t(toSel.value)}.` : `Selam, trebam informacije o prevozu umrlog na relaciji ${fromSel.value} – ${toSel.value}.`;
+  document.getElementById('waBtn').href = 'https://wa.me/436505312558?text=' + encodeURIComponent(msg);
+
+  const L = path.getTotalLength();
+  cancelAnimationFrame(raf);
+  if (reduce) { path.style.strokeDasharray = 'none'; car.setAttribute('opacity', 0); return; }
+  path.style.strokeDasharray = L; car.setAttribute('opacity', 1);
+  const t0 = performance.now(), dur = 2600;
+  (function step(t) {
+    const p = Math.min(1, (t - t0) / dur), e = p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+    path.style.strokeDashoffset = L * (1 - e);
+    const pt = path.getPointAtLength(L * e);
+    car.setAttribute('transform', `translate(${pt.x} ${pt.y})`);
+    if (p < 1) raf = requestAnimationFrame(step); else car.setAttribute('opacity', .9);
+  })(t0);
+}
+fromSel.onchange = toSel.onchange = draw;
+// prva animacija kreće tek kad mapa uđe u ekran
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { draw(); o.disconnect(); } }, {threshold:.4}).observe(document.getElementById('map'));
+</script>
+<script src="js/prica.js"></script>
+<script src="js/arhiva.js"></script>
+<script>
+svaSjecanja().then(sve => document.getElementById('sjecanjaList').innerHTML = sve.slice(0, 6).map(x => `<li>
+  <time datetime="${escH(x.datum)}">${datumRijecima(x.datum)}</time>
+  <h3>${jezikDE ? '' : 'rahm. '}${escH([x.titula, x.ime, x.prezime].filter(Boolean).join(' '))}</h3>
+  <p>${x.godinaRodjenja ? escH(x.godinaRodjenja) + '–' : ''}${escH(x.godinaSmrti)}. ${escH((x.zivot || '').split(/\n/)[0].replace(/^Rahmetli\s+/, ''))}</p>
+  <a href="${x.url}">Sjećanje i dova</a></li>`).join(''));
+</script>
+<script src="js/app.js"></script>
+</body>
+</html>

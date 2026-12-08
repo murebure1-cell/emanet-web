@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Posmrtnice | EMANET pogrebno društvo</title>
+<meta name="description" content="Izrada posmrtnica: zalijepite podatke, alat ih sam rasporedi u posmrtnicu. Preuzimanje kao PDF i objava na stranici.">
+<script src="js/i18n.js"></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0b1d1a">
+<link rel="icon" href="/assets/bestattung-znak.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/ikone/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EMANET">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500;600;700&family=Amiri:wght@400;700&family=Noto+Serif:ital,wght@0,500;0,600;0,800;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.page-head{padding:9rem 0 2.5rem;border-bottom:1px solid rgba(194,162,103,.15);background:radial-gradient(120% 120% at 80% 0%,#1d4640 0%,var(--noc) 60%)}
+.page-head p{margin-top:.6rem}
+.studio{display:grid;grid-template-columns:minmax(320px,.8fr) minmax(400px,1.2fr);gap:clamp(2rem,4vw,4rem);padding:3rem 0 5rem;align-items:start}
+.step{background:var(--cempres);border:1px solid var(--linija);border-radius:var(--r);padding:1.6rem;margin-bottom:1.4rem}
+.step h2{font-size:1.45rem;margin-bottom:.3rem}
+.step>p{color:var(--magla);font-size:.95rem}
+textarea,input,select{width:100%;font:400 1rem var(--body);color:var(--nisan);background:var(--noc);border:1px solid var(--linija);border-radius:10px;padding:.7rem .85rem;color-scheme:dark}
+textarea::placeholder,input::placeholder{color:#6f837c}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--zlato);box-shadow:0 0 0 3px rgba(194,162,103,.15)}
+#raw{min-height:150px;margin-top:1rem;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:1rem}
+.status{font-size:.9rem;color:var(--magla);min-height:1.4em;margin-top:.6rem}
+.status.ok{color:#9fd6a8}
+.status.warn{color:#e3c98f}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1rem;margin-top:1.1rem}
+.grid .full{grid-column:1/-1}
+label{display:block;font-size:.82rem;font-weight:500;color:var(--magla);margin-bottom:.3rem}
+.filled{animation:flash 1.4s ease}
+@keyframes flash{0%{border-color:var(--zlato);background:#1f3a2f}100%{background:var(--noc)}}
+.vrline{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.vrline button{padding:.5rem .9rem;border-radius:999px;border:1px solid var(--linija);background:transparent;font:500 .88rem var(--body);color:var(--magla);cursor:pointer}
+.vrline button[aria-pressed="true"]{border-color:var(--zlato);color:var(--zlato);background:rgba(194,162,103,.08)}
+#zivot{margin-top:.3rem}
+.tpl{display:flex;gap:.6rem;flex-wrap:wrap}
+.tpl button{flex:1;min-width:110px;padding:.65rem;border-radius:999px;border:1px solid var(--linija);background:transparent;font:500 .9rem var(--body);color:var(--magla);cursor:pointer}
+.tpl button[aria-pressed="true"]{border-color:var(--zlato);color:var(--zlato)}
+.preview-wrap{position:sticky;top:100px}
+.preview-wrap .sifra{margin-top:1.2rem;max-width:320px}
+.preview-wrap .actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.spinner{width:16px;height:16px;border:2px solid rgba(11,29,26,.35);border-top-color:var(--noc);border-radius:50%;animation:sp .8s linear infinite;display:none}
+.busy .spinner{display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ---------- posmrtnica: vodoravna, A4, po uzoru na EMANET posmrtnice ---------- */
+.obit{--k:1;--ok:#1d7a32;--ime:#1d2b5c;width:100%;aspect-ratio:297/210;container-type:inline-size;background:var(--ok);color:#141414;font-family:"Noto Serif","Times New Roman",serif;display:flex;flex-direction:column;box-shadow:0 40px 80px -40px rgba(0,0,0,.7);overflow:hidden}
+.obit .band{flex:none;display:flex;align-items:center;justify-content:center;gap:2.4cqw;color:#fff;font-weight:700;text-align:center;letter-spacing:.02em}
+.obit .band-top{height:7.2cqw;font-size:2.9cqw}
+.obit .band-bot{height:6.4cqw;font-size:2.35cqw}
+.obit .band-bot::before,.obit .band-bot::after{content:"";width:9cqw;border-top:.2cqw solid rgba(255,255,255,.85)}
+.obit .papir{flex:1;min-height:0;background:#fff;margin:0 2.2cqw;padding:1.3cqw}
+.obit .list{height:100%;border:.35cqw solid var(--ok);padding:calc(1.6cqw*var(--k)) 2.6cqw calc(1.4cqw*var(--k));display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.obit .glava{display:grid;grid-template-columns:16.5cqw 1fr 16.5cqw;gap:2cqw;align-items:start}
+.obit .photo-box{width:16.5cqw;aspect-ratio:4/5;border:.45cqw solid var(--ok);background:#eef3ef;display:grid;place-items:center;overflow:hidden}
+.obit .photo-box img{width:100%;height:100%;object-fit:cover}
+.obit .photo-box span{font:400 1.3cqw/1.3 Arial,sans-serif;color:#7a8a80;text-align:center;padding:1cqw}
+.obit .sredina{text-align:center;display:flex;flex-direction:column;align-items:center}
+.obit .mjesec{width:calc(6.4cqw*var(--k));height:calc(6.4cqw*var(--k));color:var(--ok)}
+.obit .ar{font-family:"Amiri",serif;font-weight:700;color:var(--ok);font-size:calc(4.3cqw*var(--k));line-height:1.6;margin-top:calc(.2cqw*var(--k))}
+.obit .rahmet{font-style:italic;font-weight:500;color:var(--ok);font-size:calc(1.75cqw*var(--k));letter-spacing:.06em;margin-top:calc(.9cqw*var(--k))}
+.obit .intro{font-weight:600;font-size:calc(1.85cqw*var(--k));line-height:1.4;margin-top:calc(1cqw*var(--k));max-width:50cqw}
+.obit .logo{width:16.5cqw;height:auto;justify-self:end}
+.obit .tijelo{text-align:center;margin-top:calc(.8cqw*var(--k))}
+.obit .name{font-weight:800;color:var(--ime);font-size:calc(4.6cqw*var(--k));line-height:1.1;letter-spacing:.01em;text-transform:uppercase}
+.obit .years{font-weight:800;color:var(--ime);font-size:calc(3.6cqw*var(--k));line-height:1.15;margin-top:calc(.3cqw*var(--k))}
+.obit .txt{font-weight:600;font-size:calc(1.9cqw*var(--k));line-height:1.42;margin:calc(.9cqw*var(--k)) auto 0;max-width:none}
+.obit .moj{font-weight:500;font-size:calc(1.75cqw*var(--k));line-height:1.45;margin-top:calc(1.1cqw*var(--k));text-align:justify;text-align-last:left;max-width:none}
+.obit .moj b{font-weight:800;margin-right:.4em}
+.obit .ph{color:#9aa59f}
+.t-bijela{--ok:#1d7a32}
+.t-krem{--ok:#1b1b1b;--ime:#111}
+
+/* ---------- objavljene ---------- */
+.published{padding:4.5rem 0 6rem;border-top:1px solid rgba(194,162,103,.15)}
+.pub-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.4rem;margin-top:2rem;list-style:none}
+.pub-list li{background:var(--cempres);border:1px solid rgba(194,162,103,.25);border-radius:var(--r);padding:1.5rem;text-align:center}
+.pub-list .y{font-family:var(--display);color:var(--zlato)}
+.pub-list p{font-size:.9rem;color:var(--magla);margin-inline:auto}
+.pub-list .row{justify-content:center}
+.pub-list .btn{padding:.5rem .95rem;font-size:.85rem}
+.empty-state{color:var(--magla);margin-top:1.5rem}
+
+@media (max-width:960px){
+  .studio{grid-template-columns:1fr}
+  .preview-wrap{position:static}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="EMANET Bestattung, početna stranica"><img class="brand-znak" src="assets/bestattung-znak.svg" alt="" width="46" height="46"><span class="brand-word"><span class="bw">BEST<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M1.5 24 10 1.5 18.5 24" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linejoin="miter"/><path d="M10 13 14.4 24H5.6Z" fill="#3f9b3a"/></svg>TTUNG</span><span class="bb">POGREBNO DRUŠTVO</span></span></a>
+    <button class="menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="menu">Meni</button>
+    <ul id="menu">
+      <li><a href="index.html#usluge">Usluge</a></li>
+      <li><a href="index.html#prevoz">Prevoz</a></li>
+      <li><a href="index.html#kako-radimo">Kako radimo</a></li>
+      <li><a href="posmrtnice.html" aria-current="page">Posmrtnice</a></li>
+      <li><a href="index.html#o-nama">O nama</a></li>
+      <li><a href="index.html#ispracaji">Sjećanja</a></li>
+      <li><a href="index.html#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="btn" href="tel:+436604834909">Pozovite nas</a>
+  </div>
+</header>
+
+<main>
+<section class="page-head">
+  <div class="wrap">
+    <h1 style="font-size:clamp(2.4rem,5vw,3.8rem)">Izrada posmrtnice</h1>
+    <p class="lead">Zalijepite podatke koje je poslala porodica. Alat ih sam rasporedi u posmrtnicu, a vi provjerite, preuzmete PDF ili objavite na stranici.</p>
+  </div>
+</section>
+
+<div class="wrap studio">
+  <div>
+    <section class="step" aria-labelledby="s1">
+      <h2 id="s1">1. Zalijepite podatke</h2>
+      <p>Bilo kakav tekst: poruka s WhatsAppa, Vibera, e-mail ili bilješka s telefona.</p>
+      <textarea id="raw" placeholder="npr. Preselio je naš otac Hasan Hodžić, sin Mehmeda, rođen 1951. Umro 3.12.2026. u Beču. Dženaza u subotu 5.12.2026. u 13:30 na mezarju Goduš u Sapni. Ožalošćeni: supruga Fatima, sinovi Emir i Adnan, kćerka Amra..."></textarea>
+      <div class="row">
+        <button class="btn" id="fillBtn" type="button"><span class="spinner" aria-hidden="true"></span>Popuni automatski</button>
+        <button class="btn ghost" id="exampleBtn" type="button">Ubaci primjer</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="step" aria-labelledby="s2">
+      <h2 id="s2">2. Provjerite podatke</h2>
+      <p>Svako polje možete ispraviti. Posmrtnica se mijenja dok kucate.</p>
+      <form class="grid" id="form" onsubmit="return false">
+        <div><label for="spol">Spol</label><select id="spol"><option value="m">Muško</option><option value="z">Žensko</option></select></div>
+        <div><label for="titula">Titula (nije obavezno)</label><input id="titula" placeholder="hadži, hafiz, ef."></div>
+        <div><label for="ime">Ime</label><input id="ime" autocomplete="off"></div>
+        <div><label for="prezime">Prezime</label><input id="prezime" autocomplete="off"></div>
+        <div><label for="imeOca">Ime oca, kako ide u zagradu</label><input id="imeOca" autocomplete="off" placeholder="Mehmeda"></div>
+        <div><label for="godinaRodjenja">Godina rođenja</label><input id="godinaRodjenja" inputmode="numeric" maxlength="4"></div>
+        <div><label for="datumSmrti">Datum smrti</label><input id="datumSmrti" type="date"></div>
+        <div><label for="mjestoSmrti">Preselio u (mjesto)</label><input id="mjestoSmrti" placeholder="Beču"></div>
+        <div><label for="godinaZivota">U kojoj godini života</label><input id="godinaZivota" inputmode="numeric" maxlength="3"></div>
+        <div><label for="dzenazaDatum">Datum dženaze</label><input id="dzenazaDatum" type="date"></div>
+        <div><label for="dzenazaVrijeme">Vrijeme dženaze</label><input id="dzenazaVrijeme" type="time"></div>
+        <div><label for="mezarje">Mezarje</label><input id="mezarje" placeholder="Goduš"></div>
+        <div class="full"><label for="mjestoDzenaze">Dženaza u (mjesto)</label><input id="mjestoDzenaze" placeholder="Sapni"></div>
+        <div class="full"><label for="napomena">Dodatna obavijest (nije obavezno)</label><textarea id="napomena" rows="2" placeholder="Dženaza-namaz klanjat će se u Beču, u džamiji..."></textarea></div>
+        <div class="full"><label for="ozalosceni">Ožalošćeni</label><textarea id="ozalosceni" rows="3" placeholder="Supruga Fatima, sinovi Emir i Adnan..."></textarea></div>
+        <div class="full"><label for="foto">Fotografija (nije obavezno)</label><input id="foto" type="file" accept="image/*"></div>
+      </form>
+    </section>
+
+    <section class="step" aria-labelledby="s3">
+      <h2 id="s3">3. Riječ o rahmetliji</h2>
+      <p>Ovo ne ide na posmrtnicu. Objavljuje se na stranici sjećanja, uz dovu, da ljudi znaju kakav je insan bio. Nije obavezno.</p>
+      <div class="vrline" role="group" aria-label="Po čemu ga pamtite">
+        <button type="button" data-v="dobro" aria-pressed="false">Poznat po dobru</button>
+        <button type="button" data-v="sadaka" aria-pressed="false">Udjeljivao sadaku</button>
+        <button type="button" data-v="vakif" aria-pressed="false">Vakif</button>
+        <button type="button" data-v="hadz" aria-pressed="false">Hadžija</button>
+        <button type="button" data-v="dzamija" aria-pressed="false">Redovan u džamiji</button>
+        <button type="button" data-v="porodica" aria-pressed="false">Brižan roditelj</button>
+        <button type="button" data-v="komsija" aria-pressed="false">Dobar komšija</button>
+        <button type="button" data-v="rad" aria-pressed="false">Vrijedan radnik</button>
+        <button type="button" data-v="dijaspora" aria-pressed="false">Živio u dijaspori</button>
+      </div>
+      <div class="row"><button class="btn ghost" id="zivotBtn" type="button">Predloži tekst</button></div>
+      <label for="zivot" style="margin-top:1rem">Vaš tekst (možete ga slobodno mijenjati)</label>
+      <textarea id="zivot" rows="6" placeholder="npr. Rahmetli Hasan bio je poznat po dobru u cijeloj Sapni. Kao vakif je uvakufio zemljište za mekteb, a sadaku je dijelio tiho, da niko ne zna..."></textarea>
+    </section>
+  </div>
+
+  <aside class="preview-wrap" aria-label="Pregled posmrtnice">
+    <div class="tpl" role="group" aria-label="Izgled posmrtnice">
+      <button type="button" data-t="t-bijela" aria-pressed="true">Zeleni okvir</button>
+      <button type="button" data-t="t-krem" aria-pressed="false">Crni okvir</button>
+    </div>
+    <div style="margin-top:1rem">
+      <article class="obit t-bijela" id="obit">
+        <div class="band band-top" id="oTop">„SVI SMO ALLAHOVI I SVI SE NJEMU VRAĆAMO“</div>
+        <div class="papir"><div class="list" id="oList">
+          <div class="glava">
+            <div class="photo-box"><img id="oPhoto" alt="" crossorigin="anonymous" hidden><span id="oPhotoPh">Fotografija</span></div>
+            <div class="sredina">
+              <svg class="mjesec" viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="20" r="14" fill="currentColor"/><circle cx="22" cy="17.5" r="12" fill="#fff"/><path fill="currentColor" d="m30 13 1.5 4.2 4.4.1-3.5 2.7 1.3 4.3-3.7-2.6-3.7 2.6 1.3-4.3-3.5-2.7 4.4-.1z"/></svg>
+              <div class="ar" lang="ar" dir="rtl">إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</div>
+              <div class="rahmet" id="oRahmet"></div>
+              <p class="intro" id="oIntro"></p>
+            </div>
+            <img class="logo" src="assets/emanet-logo-servis.png" alt="EMANET Bestattung, servis 0–24 h" width="466" height="368">
+          </div>
+          <div class="tijelo">
+            <div class="name" id="oName"></div>
+            <div class="years" id="oYears"></div>
+            <p class="txt" id="oSmrt"></p>
+            <p class="txt" id="oDzenaza"></p>
+            <p class="txt" id="oNapomena"></p>
+          </div>
+          <p class="moj" id="oMoj"></p>
+        </div></div>
+        <div class="band band-bot" id="oBot">Kontakt telefon za dženaze u Austriji: +43 650 531 25 58</div>
+      </article>
+    </div>
+    <div class="sifra"><label for="sifra">Šifra za objavu (samo osoblje EMANET-a)</label><input id="sifra" type="password" autocomplete="current-password"></div>
+    <div class="actions">
+      <button class="btn" id="pdfBtn" type="button"><span class="spinner" aria-hidden="true"></span>Preuzmite PDF</button>
+      <button class="btn ghost" id="pubBtn" type="button">Objavite na stranici</button>
+      <button class="btn ghost" id="newBtn" type="button">Nova posmrtnica</button>
+    </div>
+    <p class="status" id="status2" role="status" aria-live="polite"></p>
+  </aside>
+</div>
+
+<section class="published" id="objavljene">
+  <div class="wrap">
+    <h2>Objavljene posmrtnice</h2>
+    <p class="lead">Otvorite sjećanje, pročitajte kakav je insan bio i uputite dovu. Neka Allah dž.š. svima njima podari lijepi džennet.</p>
+    <ul class="pub-list" id="pubList"></ul>
+    <p class="empty-state" id="pubEmpty">Još nema objavljenih posmrtnica. Napravite prvu iznad i kliknite „Objavite na stranici“.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> EMANET d.o.o. Sapna. ID broj 210283390003.</span>
+    <span>Servis 0–24 h: <a href="tel:+436604834909">+43 660 483 49 09</a>, <a href="tel:+38761732684">+387 61 732 684</a></span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="js/site.js"></script>
+<script src="js/arhiva.js"></script>
+<script src="js/posmrtnica.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "EMANET Bestattung, pogrebno društvo",
+  "short_name": "EMANET",
+  "description": "Pogrebne usluge i prevoz umrlih iz Austrije i EU u BiH. Servis 0–24 h. Izrada posmrtnica.",
+  "lang": "bs",
+  "id": "/",
+  "start_url": "/?izvor=aplikacija",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b1d1a",
+  "theme_color": "#0b1d1a",
+  "icons": [
+    { "src": "/assets/ikone/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/ikone/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/ikone/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Pozovite dežurni broj", "url": "/#kontakt" },
+    { "name": "Izrada posmrtnice", "url": "/posmrtnice.html" }
+  ]
+}

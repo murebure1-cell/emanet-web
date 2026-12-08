@@ -1,0 +1,17 @@
+{
+  "name": "emanet-web",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "@vercel/blob": "^2.9.0",
+    "web-push": "^4.0.0",
+    "zod": "^4.6.7"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

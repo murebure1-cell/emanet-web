@@ -1,0 +1,5 @@
+node_modules
+.claude
+.env*
+SIFRA-ZA-OBJAVU.txt
+OCTA-KLJUCEVI.txt
