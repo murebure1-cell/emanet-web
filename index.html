@@ -83,8 +83,24 @@ p{max-width:64ch}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 #traveler{offset-path:path("M -40 610 C 300 560, 520 640, 820 590 S 1300 540, 1500 575");offset-rotate:auto;animation:travel 14s 1.2s cubic-bezier(.45,.05,.4,1) infinite}
 @keyframes travel{0%{offset-distance:0%;opacity:0}6%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
-.twinkle{animation:tw 5s ease-in-out infinite}
-@keyframes tw{50%{opacity:.25}}
+/* nebo: tiho treperenje, mlađak koji diše, trag svjetla, rijetka zvijezda padalica */
+#stars circle{opacity:var(--o,.8)}
+#stars .tw{animation:tw var(--d,6s) var(--l,0s) ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:var(--o,.8)}50%{opacity:calc(var(--o,.8)*.2)}}
+#stars .sjaj{filter:drop-shadow(0 0 3px rgba(243,230,196,.9))}
+.moon-glow{transform-box:fill-box;transform-origin:center;animation:dah 9s ease-in-out infinite}
+@keyframes dah{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+.moon{animation:mjesec 2.4s .2s ease-out both}
+@keyframes mjesec{from{opacity:0;transform:translateY(12px)}}
+.moon-halo{transform-box:fill-box;transform-origin:center;animation:halo 9s ease-in-out infinite}
+@keyframes halo{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+.road{animation:cesta 18s linear infinite}
+@keyframes cesta{to{stroke-dashoffset:-110}}
+.trail{offset-path:path("M -40 610 C 300 560, 520 640, 820 590 S 1300 540, 1500 575");animation:travel 14s cubic-bezier(.45,.05,.4,1) infinite}
+#traveler .halo{transform-box:fill-box;transform-origin:center;animation:fenjer 2.6s ease-in-out infinite}
+@keyframes fenjer{50%{transform:scale(.86);opacity:.8}}
+#shoot line{stroke-linecap:round;animation:pada 1.4s cubic-bezier(.3,.6,.4,1) forwards}
+@keyframes pada{0%{opacity:0;stroke-dashoffset:var(--len)}15%{opacity:1}100%{opacity:0;stroke-dashoffset:calc(var(--len)*-1)}}
 
 /* ---------- uvodni citat ---------- */
 .intro{border-top:1px solid rgba(194,162,103,.18)}
@@ -241,7 +257,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .hero *{opacity:1!important}
   .reveal{opacity:1;transform:none}
-  #traveler{display:none}
+  #traveler,.trail,#shoot{display:none}
 }
 
 .obit-cta .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
@@ -334,17 +350,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
     <defs>
       <radialGradient id="moonGlow"><stop offset="0" stop-color="#f3e6c4" stop-opacity=".35"/><stop offset="1" stop-color="#f3e6c4" stop-opacity="0"/></radialGradient>
       <radialGradient id="carGlow"><stop offset="0" stop-color="#fff3d1" stop-opacity=".95"/><stop offset=".35" stop-color="#e8c987" stop-opacity=".35"/><stop offset="1" stop-color="#e8c987" stop-opacity="0"/></radialGradient>
+      <linearGradient id="padGrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f3e6c4" stop-opacity="0"/><stop offset=".85" stop-color="#f3e6c4" stop-opacity=".7"/><stop offset="1" stop-color="#fffaf0"/></linearGradient>
       <linearGradient id="hill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0f2925"/><stop offset="1" stop-color="#081614"/></linearGradient>
     </defs>
-    <g fill="#eef0ec">
-      <circle class="twinkle" cx="180" cy="120" r="1.2"/><circle cx="320" cy="210" r=".9"/><circle class="twinkle" cx="460" cy="90" r="1"/>
-      <circle cx="610" cy="170" r="1.3"/><circle class="twinkle" cx="760" cy="60" r=".8" style="animation-delay:1.5s"/><circle cx="890" cy="240" r="1"/>
-      <circle cx="1240" cy="300" r="1"/><circle class="twinkle" cx="1340" cy="150" r="1.2" style="animation-delay:2.5s"/><circle cx="80" cy="300" r=".9"/>
-      <circle cx="540" cy="330" r=".8"/><circle class="twinkle" cx="980" cy="120" r="1" style="animation-delay:.8s"/><circle cx="1400" cy="380" r=".8"/>
-    </g>
+    <!-- zvijezde: crta ih js/nebo.js (isti raspored pri svakom otvaranju) -->
+    <g id="stars" fill="#eef0ec"></g>
+    <g id="shoot"></g>
     <!-- mlađak -->
-    <circle cx="1120" cy="190" r="120" fill="url(#moonGlow)"/>
-    <path d="M1150 130a62 62 0 1 0 0 120a50 50 0 1 1 0-120z" fill="#f0e3c2"/>
+    <circle class="moon-glow" cx="1120" cy="190" r="120" fill="url(#moonGlow)"/>
+    <circle class="moon-halo" cx="1132" cy="190" r="78" fill="none" stroke="#f0e3c2" stroke-opacity=".12" stroke-width="1"/>
+    <path class="moon" d="M1150 130a62 62 0 1 0 0 120a50 50 0 1 1 0-120z" fill="#f0e3c2"/>
     <!-- brda i čempresi -->
     <path d="M0 640 C 220 560 420 600 620 570 S 1000 520 1200 560 S 1400 560 1440 545 V900 H0Z" fill="#102b27" opacity=".7"/>
     <path d="M0 700 C 260 640 520 690 760 660 S 1180 620 1440 650 V900 H0Z" fill="url(#hill)"/>
@@ -353,8 +368,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
       <path d="M1290 650 q9-70 0-125 q-9 55 0 125z"/><path d="M1310 648 q6-48 0-86 q-6 38 0 86z"/>
     </g>
     <!-- put -->
-    <path d="M -40 610 C 300 560, 520 640, 820 590 S 1300 540, 1500 575" fill="none" stroke="#c2a267" stroke-opacity=".28" stroke-width="1.2" stroke-dasharray="2 9"/>
-    <g id="traveler"><circle r="34" fill="url(#carGlow)"/><circle r="3" fill="#fff8e6"/></g>
+    <path d="M -40 610 C 300 560, 520 640, 820 590 S 1300 540, 1500 575" fill="none" stroke="#c2a267" stroke-opacity=".28" stroke-width="1.2" stroke-dasharray="2 9" class="road"/>
+    <g class="trail" style="animation-delay:1.55s"><circle r="1.6" fill="#f3e6c4" opacity=".45"/></g>
+    <g class="trail" style="animation-delay:1.85s"><circle r="1.1" fill="#f3e6c4" opacity=".25"/></g>
+    <g id="traveler"><circle class="halo" r="34" fill="url(#carGlow)"/><circle r="3" fill="#fff8e6"/></g>
   </svg>
 
   <div class="wrap hero-content">
@@ -802,6 +819,7 @@ fromSel.onchange = toSel.onchange = draw;
 // prva animacija kreće tek kad mapa uđe u ekran
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { draw(); o.disconnect(); } }, {threshold:.4}).observe(document.getElementById('map'));
 </script>
+<script src="js/nebo.js"></script>
 <script src="js/prica.js"></script>
 <script src="js/arhiva.js"></script>
 <script>

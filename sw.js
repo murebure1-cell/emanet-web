@@ -1,6 +1,6 @@
 // Servisni radnik: aplikacija radi i bez interneta (zadnja učitana verzija) i prikazuje obavijesti.
-const CACHE = 'emanet-v8';
-const CORE = ['/', '/index.html', '/posmrtnice.html', '/css/site.css', '/js/site.js', '/js/app.js', '/js/prica.js', '/js/posmrtnica.js', '/js/arhiva.js', '/js/i18n.js', '/js/sjecanje.js', '/sjecanje.html',
+const CACHE = 'emanet-v9';
+const CORE = ['/', '/index.html', '/posmrtnice.html', '/css/site.css', '/js/site.js', '/js/app.js', '/js/prica.js', '/js/nebo.js', '/js/posmrtnica.js', '/js/arhiva.js', '/js/i18n.js', '/js/sjecanje.js', '/sjecanje.html',
   '/assets/bestattung-znak.svg', '/assets/emanet-logo-servis.png', '/assets/ikone/icon-192.png'];
 
 self.addEventListener('install', e => {
