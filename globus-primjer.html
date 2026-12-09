@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Primjer: globus Zemlje | EMANET</title>
+<script src="js/i18n.js"></script>
+<link rel="icon" href="/assets/bestattung-znak.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=2">
+<style>
+.section{padding:clamp(7rem,10vw,8.5rem) 0 5rem}
+.btn{margin-top:1.6rem}
+.route .wrap{display:grid;grid-template-columns:minmax(280px,.8fr) 1.4fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+@media (max-width:960px){.route .wrap{grid-template-columns:1fr}}
+.picker{display:grid;gap:1.1rem;margin-top:2rem}
+.picker fieldset{border:0;padding:0;margin:0;min-width:0}
+.picker legend{font-size:.88rem;color:var(--magla);margin-bottom:.35rem;padding:0}
+.picker .pair{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.picker select{min-width:0;text-overflow:ellipsis}
+.picker select{width:100%;appearance:none;background:var(--cempres) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c2a267' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 1rem center;color:var(--nisan);font:400 1.05rem var(--body);padding:.9rem 2.6rem .9rem 1rem;border:1px solid rgba(238,240,236,.16);border-radius:10px;cursor:pointer}
+.picker select:hover{border-color:var(--zlato-tamno)}
+.trip{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.8rem;padding-top:1.6rem;border-top:1px solid rgba(238,240,236,.1)}
+.trip b{display:block;font-family:var(--display);font-weight:400;font-size:2rem;color:var(--zlato);line-height:1.1}
+.trip span{font-size:.88rem;color:var(--magla)}
+.trip-note{font-size:.85rem;color:var(--magla);margin-top:1rem}
+.map-frame{position:relative;background:radial-gradient(90% 80% at 50% 40%,#173a34,var(--noc));border:1px solid rgba(194,162,103,.18);border-radius:22px;overflow:hidden}
+#map{width:100%;height:auto}
+#map .globe{fill:url(#oceanGrad)}
+#map .globe-rim{fill:none;stroke:#c2a267;stroke-opacity:.35;stroke-width:1.2;filter:drop-shadow(0 0 14px rgba(194,162,103,.35))}
+#graticule path{fill:none;stroke:#eef0ec;stroke-opacity:.07;stroke-width:.8}
+#map .land{fill:#33583f;stroke:#1d3a2c;stroke-width:.7;stroke-linejoin:round}
+#map .land.sel{fill:#3e6b49;stroke:#24452f}
+#map .land.on{fill:#8d7a43;stroke:#c2a267;stroke-opacity:.6}
+#routePath{fill:none;stroke:var(--zlato);stroke-width:2.2;stroke-linecap:round}
+#routeGlow{fill:none;stroke:var(--zlato);stroke-width:10;opacity:.12;stroke-linecap:round}
+.car-light{fill:#fff8e6}
+
+.map-frame{background:none!important;border:0!important;border-radius:0!important;overflow:visible!important}
+#map{overflow:visible}
+#map .globe{filter:drop-shadow(0 0 40px rgba(127,196,180,.18))}
+#map .globe{fill:url(#oceanGrad)}
+#map .globe-rim{display:none}
+#map .world{fill:#33583f;stroke:#1d3a2c;stroke-width:.6;stroke-linejoin:round}
+#map .globe-shade{fill:url(#shadeGrad)}
+#map .globe-shine{fill:url(#shineGrad)}
+#map .globe-atmo{fill:url(#atmoGrad)}
+#map .city circle{fill:var(--zlato);stroke:#0b1d1a;stroke-width:2}
+#map .city text{fill:var(--nisan);font:600 19px var(--body);paint-order:stroke;stroke:#0b1d1a;stroke-width:4px;stroke-linejoin:round}
+.primjer{background:rgba(194,162,103,.12);border:1px solid rgba(194,162,103,.35);border-radius:12px;padding:.8rem 1rem;color:var(--zlato);font-size:.92rem;margin-bottom:1.2rem;max-width:none}
+</style>
+</head>
+<body>
+<header class="nav" id="nav"><div class="wrap"><a class="brand" href="index.html" aria-label="EMANET Bestattung, početna stranica"><img class="brand-znak" src="assets/bestattung-znak.svg" alt="" width="46" height="46"><span class="brand-word"><span class="bw">EMANET</span><span class="bb">PRIMJER GLOBUSA</span></span></a><button class="menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="menu" hidden>Meni</button><ul id="menu"></ul></div></header>
+<main>
+<section class="section route" id="prevoz">
+  <div class="wrap">
+    <div>
+      <p class="primjer">Primjer: ovako bi izgledao globus kao planeta Zemlja. Prava stranica još nije promijenjena.</p>
+      <h2>Prevoz do odredišta</h2>
+      <p class="lead">Odaberite državu i grad, odakle i kuda. Iz cijele Evrope, uključujući Balkan. Prikazat ćemo vam put i okvirno trajanje prevoza.</p>
+      <form class="picker" onsubmit="return false">
+        <fieldset><legend>Polazište</legend><div class="pair"><select id="fromC" aria-label="Država polazišta"></select><select id="from" aria-label="Grad polazišta"></select></div></fieldset>
+        <fieldset><legend>Odredište</legend><div class="pair"><select id="toC" aria-label="Država odredišta"></select><select id="to" aria-label="Grad odredišta"></select></div></fieldset>
+      </form>
+      <div class="trip" aria-live="polite">
+        <div><b id="km">–</b><span id="kmLbl">kilometara cestom, okvirno</span></div>
+        <div><b id="hrs">–</b><span id="hrsLbl">sati vožnje, okvirno</span></div>
+      </div>
+      <p class="trip-note">Papirologiju za prevoz najčešće završavamo za 24 do 72 sata, zavisno od zemlje i dana u sedmici.</p>
+      <a class="btn" id="askRoute" href="#kontakt" style="margin-top:1.6rem">Zatražite prevoz na ovoj relaciji</a>
+    </div>
+    <div class="map-frame reveal">
+      <svg id="map" data-planet viewBox="0 0 880 820" role="img" aria-label="Globus s putem od odabranog polazišta do odredišta">
+        <defs>
+          <radialGradient id="oceanGrad" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#14424e"/><stop offset="1" stop-color="#071a20"/></radialGradient>
+          <radialGradient id="shadeGrad" cx="35%" cy="30%" r="75%"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></radialGradient>
+          <radialGradient id="shineGrad" cx="32%" cy="26%" r="45%"><stop offset="0" stop-color="#fff6dc" stop-opacity=".16"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></radialGradient>
+          <radialGradient id="atmoGrad"><stop offset=".9" stop-color="#7fc4b4" stop-opacity="0"/><stop offset=".945" stop-color="#7fc4b4" stop-opacity=".35"/><stop offset="1" stop-color="#7fc4b4" stop-opacity="0"/></radialGradient>
+          <radialGradient id="carGlow2"><stop offset="0" stop-color="#fff3d1" stop-opacity=".9"/><stop offset="1" stop-color="#e8c987" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g id="sphere"></g>
+        <g id="graticule"></g>
+        <g id="countries"></g>
+        <path id="routeGlow" d=""/>
+        <path id="routePath" d=""/>
+        <g id="cities"></g>
+        <g id="car" opacity="0"><circle r="22" fill="url(#carGlow2)"/><circle r="4" class="car-light"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© <span id="year"></span> EMANET d.o.o. Sapna</span></div></footer>
+<script src="js/site.js"></script>
+<script src="js/karta-granice.js"></script>
+<script src="js/karta-svijet.js"></script>
+<script src="js/karta-gradovi.js"></script>
+<script src="js/karta.js?v=planet3"></script>
+</body>
+</html>

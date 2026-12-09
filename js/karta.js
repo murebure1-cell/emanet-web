@@ -9,7 +9,8 @@
   const grad = (c) => jezikDE && c[1] ? c[1] : c[0];                 // grad
 
   // ---------- projekcija (ortografska = globus) ----------
-  let view = {lon: 15, lat: 50, R: 430};
+  const PLANET = 'planet' in svg.dataset && typeof SVIJET !== 'undefined'; // cijela Zemlja kao kugla
+  let view = PLANET ? {lon: 5, lat: 38, R: 390} : {lon: 15, lat: 50, R: 430};
   function proj(lon, lat) {
     const l = (lon - view.lon) * r, p = lat * r, p0 = view.lat * r;
     const cosc = Math.sin(p0) * Math.sin(p) + Math.cos(p0) * Math.cos(p) * Math.cos(l);
@@ -18,18 +19,28 @@
     return [CX + view.R * x, CY - view.R * y];
   }
   const pt = (lon, lat) => proj(lon, lat).map(v => v.toFixed(1)).join(' ');
+  const vidljiva = (lon, lat) => Math.sin(view.lat * r) * Math.sin(lat * r) + Math.cos(view.lat * r) * Math.cos(lat * r) * Math.cos((lon - view.lon) * r) > 0;
+  const linija = l => { let d = '', u = false; for (const [a, b] of l) { if (vidljiva(a, b)) { d += (u ? 'L' : 'M') + pt(a, b); u = true; } else u = false; } return d; }; // prekida se iza kugle
 
   // ---------- slojevi ----------
   const el = (t, a, p) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); p && p.append(n); return n; };
   const gSphere = $('sphere'), gGrat = $('graticule'), gLand = $('countries'), gCity = $('cities');
   const sphere = el('circle', {class: 'globe'}, gSphere), rim = el('circle', {class: 'globe-rim'}, gSphere);
   const IZBOR = new Set(DRZAVE.map(d => d.ne).filter(Boolean));
-  const zemlje = KARTA.map(([n, rings]) => ({n, rings: rings.map(s => { const a = s.split(',').map(Number); const o = []; for (let i = 0; i < a.length; i += 2) o.push([a[i] / 100, a[i + 1] / 100]); return o; }),
+  const zemlje = KARTA.filter(([n]) => !PLANET || IZBOR.has(n)).map(([n, rings]) => ({n, rings: rings.map(s => { const a = s.split(',').map(Number); const o = []; for (let i = 0; i < a.length; i += 2) o.push([a[i] / 100, a[i + 1] / 100]); return o; }),
     path: el('path', {class: IZBOR.has(n) ? 'land sel' : 'land'}, gLand)}));
   const linije = [];
+  if (PLANET) {
+    for (let lo = -180; lo < 180; lo += 15) { const l = []; for (let la = -80; la <= 80; la += 4) l.push([lo, la]); linije.push(l); }
+    for (let la = -60; la <= 75; la += 15) { const l = []; for (let lo = -180; lo <= 180; lo += 4) l.push([lo, la]); linije.push(l); }
+  } else {
   for (let lo = -30; lo <= 50; lo += 10) { const l = []; for (let la = 25; la <= 75; la += 2.5) l.push([lo, la]); linije.push(l); }
   for (let la = 30; la <= 70; la += 10) { const l = []; for (let lo = -35; lo <= 55; lo += 2.5) l.push([lo, la]); linije.push(l); }
-  const gratPath = el('path', {}, gGrat);
+  }
+  const svijet = PLANET ? SVIJET.map(s => { const a = s.split(',').map(Number), o = []; for (let i = 0; i < a.length; i += 2) o.push([a[i] / 10, a[i + 1] / 10]); return o; }) : [];
+  const svijetPath = PLANET ? el('path', {class: 'world'}) : null; if (svijetPath) gLand.before(svijetPath);
+  const sjena = PLANET ? el('g', {'pointer-events': 'none'}) : null;
+  if (sjena) { gLand.after(sjena); ['globe-shade', 'globe-shine', 'globe-atmo'].forEach(c => el('circle', {class: c}, sjena)); }  const gratPath = el('path', {}, gGrat);
   const path = $('routePath'), glow = $('routeGlow'), car = $('car');
   const tacke = [0, 1].map(() => { const g = el('g', {class: 'city on'}, gCity); el('circle', {r: 5}, g); el('text', {}, g); return g; });
 
@@ -37,8 +48,10 @@
   function render() {
     sphere.setAttribute('cx', CX); sphere.setAttribute('cy', CY); sphere.setAttribute('r', view.R);
     rim.setAttribute('cx', CX); rim.setAttribute('cy', CY); rim.setAttribute('r', view.R);
+    if (svijetPath) svijetPath.setAttribute('d', svijet.filter(ring => ring.some(([a, b]) => vidljiva(a, b))).map(ring => 'M' + ring.map(([a, b]) => pt(a, b)).join('L') + 'Z').join(''));
+    if (sjena) for (const c of sjena.children) { c.setAttribute('cx', CX); c.setAttribute('cy', CY); c.setAttribute('r', c.classList.contains('globe-atmo') ? view.R * 1.06 : view.R); }
     for (const z of zemlje) z.path.setAttribute('d', z.rings.map(ring => 'M' + ring.map(([a, b]) => pt(a, b)).join('L') + 'Z').join(''));
-    gratPath.setAttribute('d', linije.map(l => 'M' + l.map(([a, b]) => pt(a, b)).join('L')).join(''));
+    gratPath.setAttribute('d', linije.map(linija).join(''));
     if (ruta) {
       const d = 'M' + ruta.map(([a, b]) => pt(a, b)).join('L');
       path.setAttribute('d', d); glow.setAttribute('d', d);
@@ -104,7 +117,7 @@
       const p = Math.min(1, (t - t0) / dur), e = p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
       path.style.strokeDashoffset = L * (1 - e);
       const q = path.getPointAtLength(L * e); car.setAttribute('transform', `translate(${q.x} ${q.y})`);
-      if (p < 1) raf = requestAnimationFrame(k); else car.setAttribute('opacity', .9);
+      if (p < 1) raf = requestAnimationFrame(k); else { car.setAttribute('opacity', .9); if (PLANET) njisi(); }
     })(t0);
   }
   function countUp(node, to) {
@@ -114,7 +127,15 @@
   }
 
   let prvi = true;
+  let okret = 0;
+  // planeta: nakon crtanja rute globus se polako njiše oko nje, kao da lebdi i okreće se
+  function njisi() {
+    const c = {...view}, t0 = performance.now();
+    (function k(t) { const s = (t - t0) / 1000; view = {...c, lon: c.lon + 9 * Math.sin(s / 7), lat: c.lat + 2 * Math.sin(s / 11)}; render();
+      const [x, y] = proj(...ruta[ruta.length - 1]); car.setAttribute('transform', `translate(${x} ${y})`); okret = requestAnimationFrame(k); })(t0);
+  }
   function nacrtaj() {
+    cancelAnimationFrame(okret);
     const DA = drzava(fC.value), DB = drzava(tC.value), A = DA.g[f.value], B = DB.g[tt.value];
     const a = [A[3], A[2]], b = [B[3], B[2]];
     ruta = velikiKrug(a, b);
@@ -123,7 +144,7 @@
 
     // pogled: sredina rute, zum prema dužini puta
     const sred = ruta[Math.floor(ruta.length / 2)], d = km(a, b);
-    const cilj = {lon: sred[0], lat: sred[1], R: Math.max(420, Math.min(1700, 230 / Math.max(.02, Math.sin(d / 6371 / 2))))};
+    const cilj = {lon: sred[0], lat: sred[1], R: PLANET ? 390 : Math.max(420, Math.min(1700, 230 / Math.max(.02, Math.sin(d / 6371 / 2))))};
     path.style.strokeDasharray = 1e5; path.style.strokeDashoffset = 1e5; car.setAttribute('opacity', 0);
     letiDo(cilj, prvi ? 2600 : 1400, crtajPut);
     prvi = false;
@@ -140,5 +161,6 @@
   }
 
   render(); // globus iz daljine dok se ne dođe do njega
+  if (PLANET && !reduce) (function vrti() { view = {...view, lon: view.lon + .08}; render(); okret = requestAnimationFrame(vrti); })(); // Zemlja se polako okreće dok se ne izabere ruta
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { nacrtaj(); o.disconnect(); } }, {threshold: .35}).observe(svg);
 })();
