@@ -11,20 +11,20 @@ function podesi() {
   webpush.setVapidDetails(process.env.SITE_URL || "https://emanet-ten.vercel.app", process.env.VAPID_PUBLIC, process.env.VAPID_PRIVATE);
   return (podeseno = true);
 }
-const putanja = endpoint => PREFIX + createHash("sha256").update(endpoint).digest("hex").slice(0, 32) + ".json";
+const putanja = (endpoint, prefix = PREFIX) => prefix + createHash("sha256").update(endpoint).digest("hex").slice(0, 32) + ".json";
 
 export function ispravnaPretplata(s) {
   return s && typeof s.endpoint === "string" && /^https:\/\//.test(s.endpoint) && s.endpoint.length < 1000
     && s.keys && typeof s.keys.p256dh === "string" && typeof s.keys.auth === "string" && s.keys.p256dh.length < 200 && s.keys.auth.length < 100;
 }
-export const sacuvaj = s => put(putanja(s.endpoint), JSON.stringify({ endpoint: s.endpoint, keys: { p256dh: s.keys.p256dh, auth: s.keys.auth } }),
+export const sacuvaj = (s, prefix) => put(putanja(s.endpoint, prefix), JSON.stringify({ endpoint: s.endpoint, keys: { p256dh: s.keys.p256dh, auth: s.keys.auth } }),
   { access: "public", contentType: "application/json", addRandomSuffix: false, allowOverwrite: true });
-export const obrisi = endpoint => del(putanja(endpoint)).catch(() => {});
+export const obrisi = (endpoint, prefix) => del(putanja(endpoint, prefix)).catch(() => {});
 
-// Šalje obavijest svima; istekle pretplate (404/410) briše. Vraća broj uspješno poslanih.
-export async function posaljiSvima(poruka) {
+// Šalje obavijest svima pod prefiksom (javni pretplatnici ili osoblje u admin/push/); istekle pretplate (404/410) briše. Vraća broj uspješno poslanih.
+export async function posaljiSvima(poruka, prefix = PREFIX) {
   if (!podesi()) return 0;
-  const { blobs } = await list({ prefix: PREFIX, limit: 1000 });
+  const { blobs } = await list({ prefix, limit: 1000 });
   const rez = await Promise.allSettled(blobs.map(async b => {
     const s = await fetch(b.url, { cache: "no-store" }).then(r => r.json());
     try { await webpush.sendNotification(s, JSON.stringify(poruka), { TTL: 86400 }); return true; }

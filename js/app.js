@@ -104,3 +104,19 @@
     $('appNotif').onclick = () => ponudiObavijesti(true);
   }
 })();
+
+// Upit s kontakt forme: ide u admin panel, a dežurnom stiže obavijest.
+const upitForma = document.getElementById('upitForma');
+if (upitForma) upitForma.onsubmit = async e => {
+  e.preventDefault();
+  const st = document.getElementById('upitStanje'), btn = upitForma.querySelector('button');
+  const d = Object.fromEntries(new FormData(upitForma)); d.jezik = jezikDE ? 'de' : 'bs';
+  btn.disabled = true; st.className = 'stanje'; st.textContent = t('Šaljem…');
+  try {
+    const r = await fetch('/api/upit', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(d)});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'Upit trenutno nije poslan. Nazovite nas na +43 650 531 25 58.');
+    upitForma.reset(); st.className = 'stanje ok'; st.textContent = t('Hvala. Upit je stigao dežurnom, zovemo vas što prije.');
+  } catch (err) { st.textContent = t(err.message); }
+  btn.disabled = false;
+};

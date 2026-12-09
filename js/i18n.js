@@ -145,6 +145,12 @@ const DE = {
   'Goduš bb, 75411 Sapna': 'Goduš bb, 75411 Sapna, Bosnien', 'Pišite nam na WhatsApp': 'Schreiben Sie uns auf WhatsApp',
   'Pošaljite ime preminulog, mjesto gdje se nalazi i mjesto ukopa. Javit ćemo vam se odmah s narednim koracima.': 'Senden Sie den Namen des Verstorbenen, wo er sich befindet und den Ort der Beerdigung. Wir melden uns sofort mit den nächsten Schritten.',
   'Ili na Viber:': 'Oder auf Viber:', 'Otvorite WhatsApp': 'WhatsApp öffnen',
+  'Ili ostavite broj, mi vas zovemo': 'Oder hinterlassen Sie Ihre Nummer, wir rufen Sie an', 'Vaše ime': 'Ihr Name', 'Telefon': 'Telefon',
+  'Gdje se nalazi rahmetlija': 'Wo sich der Verstorbene befindet', 'Mjesto ukopa': 'Ort der Beerdigung', 'Poruka (nije obavezno)': 'Nachricht (optional)',
+  'Pošaljite upit': 'Anfrage senden', 'Upišite ime i broj telefona da vas možemo nazvati.': 'Bitte geben Sie Ihren Namen und Ihre Telefonnummer an, damit wir Sie anrufen können.',
+  'Poslali ste više upita. Nazovite nas na +43 650 531 25 58.': 'Sie haben bereits mehrere Anfragen gesendet. Rufen Sie uns an: +43 650 531 25 58.',
+  'Upit trenutno nije poslan. Nazovite nas na +43 650 531 25 58.': 'Die Anfrage konnte nicht gesendet werden. Rufen Sie uns an: +43 650 531 25 58.', 'Šaljem…': 'Wird gesendet…',
+  'Hvala. Upit je stigao dežurnom, zovemo vas što prije.': 'Danke. Die Anfrage ist beim Bereitschaftsdienst angekommen, wir rufen Sie so bald wie möglich an.',
 
   // alat za posmrtnice
   'Posmrtnice | EMANET pogrebno društvo': 'Parten | EMANET Bestattung',

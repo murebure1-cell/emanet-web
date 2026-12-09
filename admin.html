@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#12302b">
+<title>EMANET – admin panel</title>
+<link rel="icon" href="/assets/ikone/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css?v=2">
+</head>
+<body>
+
+<section class="prijava" id="prijava" hidden>
+  <form class="forma" id="prijavaForma">
+    <h1>EMANET</h1>
+    <p>Prijava za osoblje</p>
+    <label for="pIme">Korisničko ime</label>
+    <input class="polje" id="pIme" autocomplete="username" autocapitalize="none" required>
+    <label for="pLozinka">Lozinka</label>
+    <input class="polje" id="pLozinka" type="password" autocomplete="current-password" required>
+    <button class="dugme" style="width:100%;margin-top:20px;padding:12px">Prijavi se</button>
+    <p class="poruka greska" id="pPoruka" role="alert"></p>
+  </form>
+</section>
+
+<div class="app" id="app" hidden>
+  <nav class="meni" aria-label="Admin meni">
+    <div class="znak"><b>EMANET</b><span>Admin panel</span></div>
+    <a href="#pregled">Pregled</a>
+    <a href="#predmeti">Predmeti <i id="brPredmeta" hidden></i></a>
+    <a href="#upiti">Upiti <i id="brUpita" hidden></i></a>
+    <a href="#posmrtnice">Posmrtnice</a>
+    <a href="#obavijesti">Obavijesti</a>
+    <a href="#osoblje">Osoblje</a>
+    <div class="dno"><strong id="jaIme"></strong><button id="odjava" type="button">Odjava</button></div>
+  </nav>
+  <main id="sadrzaj" tabindex="-1"></main>
+</div>
+
+<div id="toast" role="status" hidden></div>
+<script src="/js/admin.js?v=3"></script>
+</body>
+</html>

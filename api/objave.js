@@ -3,6 +3,7 @@ import { put, list, del } from "@vercel/blob";
 import { timingSafeEqual, randomBytes } from "node:crypto";
 import { posaljiSvima } from "./_push.js";
 import { prevediNaNjemacki } from "./_prevod.js";
+import { sesija } from "./_tajna.js";
 
 const PREFIX = "posmrtnice/";
 const POLJA = { spol: 1, titula: 40, ime: 60, prezime: 60, imeOca: 60, godinaRodjenja: 4, datumSmrti: 10, mjestoSmrti: 80, godinaZivota: 3,
@@ -10,7 +11,9 @@ const POLJA = { spol: 1, titula: 40, ime: 60, prezime: 60, imeOca: 60, godinaRod
 const SABLONI = ["t-bijela", "t-krem"];
 const ID = /^[a-z0-9-]{6,60}$/;
 
-function sifraOk(req) {
+// Objavljivati može ko zna zajedničku šifru ili ko je prijavljen u admin panel.
+async function sifraOk(req) {
+  if (await sesija(req).catch(() => null)) return true;
   const ocekivana = process.env.ADMIN_SIFRA || "", data = String(req.headers["x-sifra"] || "");
   const a = Buffer.from(ocekivana), b = Buffer.from(data);
   return ocekivana.length > 0 && a.length === b.length && timingSafeEqual(a, b);
@@ -50,7 +53,7 @@ export default async function handler(req, res) {
     }
 
     if (req.method === "POST") {
-      if (!sifraOk(req)) return odbij(res);
+      if (!(await sifraOk(req))) return odbij(res);
       const body = req.body || {};
       const d = ocisti(body.d);
       if (!d) return res.status(400).json({ error: "Provjerite podatke: ime, prezime i datum dženaze su obavezni, a tekstovi ne smiju biti predugi." });
@@ -80,7 +83,7 @@ export default async function handler(req, res) {
     }
 
     if (req.method === "DELETE") {
-      if (!sifraOk(req)) return odbij(res);
+      if (!(await sifraOk(req))) return odbij(res);
       const id = req.query.id;
       if (!ID.test(id || "")) return res.status(400).json({ error: "Neispravan zapis." });
       const x = (await sve()).find(z => z.id === id);

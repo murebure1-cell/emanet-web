@@ -233,6 +233,18 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
 .contact-card{background:var(--cempres);border-radius:22px;padding:2.2rem;border:1px solid rgba(238,240,236,.08)}
 .contact-card p{color:var(--magla)}
 .contact-card .btn{margin-top:1.5rem}
+.upit{margin-top:2rem;padding-top:1.6rem;border-top:1px solid rgba(238,240,236,.12)}
+.upit h3{font-size:1.15rem}
+.upit .polja{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1rem}
+.upit label{display:flex;flex-direction:column;gap:.3rem;font-size:.85rem;color:var(--magla)}
+.upit .puno{grid-column:1/-1}
+.upit input,.upit textarea{background:var(--noc);color:var(--nisan);font:400 1rem var(--body);padding:.75rem .9rem;border:1px solid rgba(238,240,236,.16);border-radius:10px;width:100%}
+.upit input:focus,.upit textarea:focus{border-color:var(--zlato);outline:none}
+.upit textarea{min-height:5rem;resize:vertical}
+.upit .medo{position:absolute;left:-9999px}
+.upit .stanje{margin-top:.8rem;font-size:.95rem;min-height:1.4em}
+.upit .stanje.ok{color:var(--zlato)}
+@media (max-width:560px){.upit .polja{grid-template-columns:1fr}}
 
 footer{border-top:1px solid rgba(194,162,103,.18);padding:2.5rem 0;color:var(--magla);font-size:.88rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
@@ -720,6 +732,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
       <p>Pošaljite ime preminulog, mjesto gdje se nalazi i mjesto ukopa. Javit ćemo vam se odmah s narednim koracima.</p>
       <p style="margin-top:1rem">Ili na Viber: <a href="viber://chat?number=%2B436505312558">+43 650 531 25 58</a></p>
       <a class="btn" id="waBtn" href="https://wa.me/436505312558" target="_blank" rel="noopener">Otvorite WhatsApp</a>
+      <form class="upit" id="upitForma">
+        <h3>Ili ostavite broj, mi vas zovemo</h3>
+        <div class="polja">
+          <label>Vaše ime<input name="ime" autocomplete="name" required maxlength="80"></label>
+          <label>Telefon<input name="telefon" type="tel" autocomplete="tel" required maxlength="40" placeholder="+43 …"></label>
+          <label>Gdje se nalazi rahmetlija<input name="od" maxlength="80"></label>
+          <label>Mjesto ukopa<input name="do" maxlength="80"></label>
+          <label class="puno">Poruka (nije obavezno)<textarea name="poruka" maxlength="1000"></textarea></label>
+          <label class="medo" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <button class="btn">Pošaljite upit</button>
+        <p class="stanje" id="upitStanje" role="status"></p>
+      </form>
     </div>
   </div>
 </section>

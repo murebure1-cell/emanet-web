@@ -11,9 +11,11 @@ const API = {
   "/api/objave": () => import("./api/objave.js"),
   "/api/pretplata": () => import("./api/pretplata.js"),
   "/api/posmrtnica": () => import("./api/posmrtnica.js"),
+  "/api/admin": () => import("./api/admin.js"),
+  "/api/upit": () => import("./api/upit.js"),
 };
 // Javno se poslužuje samo ovo; šifre, node_modules i kod servera nisu dostupni.
-const JAVNO = /^\/(index\.html|posmrtnice\.html|sjecanje\.html|manifest\.webmanifest|sw\.js|(assets|css|js|dokumenti)\/[\w\-./]+)$/;
+const JAVNO = /^\/(index\.html|posmrtnice\.html|admin\.html|sjecanje\.html|manifest\.webmanifest|sw\.js|(assets|css|js|dokumenti)\/[\w\-./]+)$/;
 const TIP = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".json": "application/json", ".webmanifest": "application/manifest+json", ".svg": "image/svg+xml", ".png": "image/png",
   ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".pdf": "application/pdf", ".ico": "image/x-icon" };

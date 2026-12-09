@@ -216,7 +216,7 @@ $('pdfBtn').onclick = async () => {
 
 // ---------- objava ----------
 // Objave idu u bazu na serveru (/api/objave): vide ih svi posjetioci. Objava i brisanje traže šifru osoblja.
-let editingId = null, objave = [];
+let editingId = null, objave = [], prijavljen = false;
 // QR kod na posmrtnici: vodi na stranicu sjećanja ovog rahmetlije (prije objave na početnu stranicu EMANET-a).
 const SAJT = 'https://emanet-dzenaze.com';
 let zadnjiQr = '';
@@ -262,7 +262,7 @@ $('pubList').onclick = async e => {
     ageAuto = false; render(); scrollTo({top: 0, behavior: 'smooth'});
   }
   if (del && confirm(t('Ukloniti ovu posmrtnicu i njenu stranicu sjećanja sa stranice za sve posjetioce?'))) {
-    if (!$('sifra').value.trim()) { status('status2', 'Upišite šifru za objavu, pa kliknite Ukloni ponovo.', 'warn'); $('sifra').focus(); return; }
+    if (!$('sifra').value.trim() && !prijavljen) { status('status2', 'Upišite šifru za objavu, pa kliknite Ukloni ponovo.', 'warn'); $('sifra').focus(); return; }
     try { await api('DELETE', '/api/objave?id=' + encodeURIComponent(del)); if (editingId === del) { editingId = null; render(); } status('status2', 'Posmrtnica je uklonjena.', 'ok'); list(); }
     catch (err) { status('status2', err.message, 'warn'); }
   }
@@ -270,7 +270,7 @@ $('pubList').onclick = async e => {
 $('pubBtn').onclick = async () => {
   const d = read();
   if (!d.ime || !d.prezime || !d.dzenazaDatum) { status('status2', 'Za objavu su potrebni ime, prezime i datum dženaze.', 'warn'); return; }
-  if (!$('sifra').value.trim()) { status('status2', 'Upišite šifru za objavu (dobija je osoblje EMANET-a).', 'warn'); $('sifra').focus(); return; }
+  if (!$('sifra').value.trim() && !prijavljen) { status('status2', 'Upišite šifru za objavu (dobija je osoblje EMANET-a).', 'warn'); $('sifra').focus(); return; }
   const btn = $('pubBtn'); btn.disabled = true; status('status2', 'Objavljujem...');
   try {
     const rec = await api('POST', '/api/objave', {id: editingId, d, t: template, foto: photo});
@@ -338,3 +338,18 @@ console.assert(predloziZivot({spol: 'm', ime: 'Hasan', prezime: 'Hodžić', godi
 
 render(); list();
 document.fonts && document.fonts.ready.then(fit);
+
+// Iz admin panela: ?uredi=<id> otvara objavljenu posmrtnicu, ?iz=predmet popunjava podatke iz predmeta.
+// Prijavljeno osoblje objavljuje bez zajedničke šifre.
+(async () => {
+  prijavljen = await fetch('/api/admin?a=ja', {credentials: 'same-origin'}).then(r => r.ok).catch(() => false);
+  if (prijavljen) { const s = $('sifra'); s.placeholder = 'Prijavljeni ste u admin panel, šifra nije potrebna'; s.disabled = true; }
+  const q = new URLSearchParams(location.search);
+  if (q.get('iz') === 'predmet') {
+    let d = null; try { d = JSON.parse(localStorage.getItem('emanet.izPredmeta')); } catch {}
+    localStorage.removeItem('emanet.izPredmeta');
+    if (d) { FIELDS.forEach(f => { if (d[f]) $(f).value = d[f]; }); ageAuto = true; autoAge(); render(); }
+  }
+  const u = q.get('uredi');
+  if (u) { await list(); const b = $('pubList').querySelector(`[data-open="${CSS.escape(u)}"]`); if (b) b.click(); }
+})();
