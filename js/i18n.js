@@ -64,7 +64,10 @@ const DE = {
 
   // mapa
   'Odaberite odakle i kuda. Prikazat ćemo vam put i okvirno trajanje prevoza.': 'Wählen Sie Start und Ziel. Wir zeigen Ihnen den Weg und die ungefähre Dauer der Überführung.',
-  'Polazište': 'Von', 'Odredište': 'Nach', 'kilometara cestom, okvirno': 'Kilometer Straße, ungefähr', 'sati vožnje, okvirno': 'Stunden Fahrt, ungefähr',
+  'Polazište': 'Von', 'Odredište': 'Nach', 'Država polazišta': 'Land (Abfahrt)', 'Grad polazišta': 'Stadt (Abfahrt)', 'Država odredišta': 'Land (Ziel)', 'Grad odredišta': 'Stadt (Ziel)',
+  'kilometara zračnom linijom': 'Kilometer Luftlinie', 'prevoz avionom, termin po dogovoru': 'Überführung per Flugzeug, Termin nach Absprache',
+  'Odaberite državu i grad, odakle i kuda. Iz cijele Evrope, uključujući Balkan. Prikazat ćemo vam put i okvirno trajanje prevoza.': 'Wählen Sie Land und Stadt für Start und Ziel, aus ganz Europa einschließlich Balkan. Wir zeigen Ihnen den Weg und die ungefähre Dauer der Überführung.',
+  'Globus s putem od odabranog polazišta do odredišta': 'Globus mit dem Weg vom gewählten Start zum Ziel', 'kilometara cestom, okvirno': 'Kilometer Straße, ungefähr', 'sati vožnje, okvirno': 'Stunden Fahrt, ungefähr',
   'Papirologiju za prevoz najčešće završavamo za 24 do 72 sata, zavisno od zemlje i dana u sedmici.': 'Die Dokumente für die Überführung erledigen wir meist in 24 bis 72 Stunden, je nach Land und Wochentag.',
   'Zatražite prevoz na ovoj relaciji': 'Überführung auf dieser Strecke anfragen', 'Mapa prevoza od odabranog polazišta do odredišta': 'Karte der Überführung vom gewählten Start zum Ziel',
   'Austrija': 'Österreich', 'Hrvatska': 'Kroatien', 'Srbija': 'Serbien', 'Crna Gora': 'Montenegro', 'Makedonija': 'Nordmazedonien',
