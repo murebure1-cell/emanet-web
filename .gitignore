@@ -5,3 +5,4 @@ node_modules
 SIFRA-ZA-OBJAVU.txt
 OCTA-KLJUCEVI.txt
 nacrt/
+.playwright-mcp/
