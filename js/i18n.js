@@ -38,7 +38,7 @@ const DE = {
   'Dženaza-namaz': 'Totengebet (Dženaza)', 'Organizacija dženaze uz saradnju s imamima Islamske zajednice u Austriji (IGGÖ) i u BiH.': 'Organisation des Totengebets mit Imamen der Islamischen Glaubensgemeinschaft in Österreich (IGGÖ) und in Bosnien.',
 
   // kako brinemo
-  'Kako brinemo': 'Wie wir uns kümmern', 'Od vašeg poziva do ukopa. Svaki korak vodi naš tim, a vi ste stalno obaviješteni.': 'Von Ihrem Anruf bis zur Beerdigung. Jeden Schritt übernimmt unser Team, und Sie sind stets informiert.',
+  'Priprema dokumentacije': 'Vorbereitung der Dokumente', 'Od vašeg poziva do ukopa. Svaki korak vodi naš tim, a vi ste stalno obaviješteni.': 'Von Ihrem Anruf bis zur Beerdigung. Jeden Schritt übernimmt unser Team, und Sie sind stets informiert.',
   'Papirologija': 'Dokumente', 'Ukopno mjesto i dženaza': 'Grabplatz und Totengebet',
   '1 / 4, Papirologija': '1 / 4, Dokumente', 'Kompletna dokumentacija': 'Alle Unterlagen',
   'Sve dokumente u Austriji i BiH pribavljamo mi, najčešće za 24 do 72 sata. Porodica ne mora obilaziti urede.': 'Alle Dokumente in Österreich und Bosnien besorgen wir, meist innerhalb von 24 bis 72 Stunden. Die Familie muss keine Ämter aufsuchen.',
@@ -49,11 +49,11 @@ const DE = {
   'Abdest i gasul': 'Waschung (Abdest und Ghusl)', 'čistom vodom, neparan broj puta': 'mit reinem Wasser, ungerade Anzahl',
   'Ćefini': 'Leichentuch (Kefen)', 'tri dijela za muškarce, pet za žene': 'drei Teile für Männer, fünf für Frauen', 'Mirisi': 'Düfte', 'kafur i misk, po sunnetu': 'Kampfer und Moschus, nach der Sunna',
   'Prisustvo porodice': 'Anwesenheit der Familie', 'uz dogovor s našim timom': 'nach Absprache mit unserem Team',
-  '3 / 4, Prevoz': '3 / 4, Überführung', 'Put kući': 'Der Weg nach Hause',
+  '3 / 4, Prevoz': '3 / 4, Überführung', 'Prevoz do odredišta': 'Überführung zum Zielort',
   'Savremena, klimatizovana vozila namijenjena isključivo prevozu preminulih islamske vjeroispovijesti, direktno do mjesta ukopa.': 'Moderne, klimatisierte Fahrzeuge, ausschließlich für verstorbene Muslime, direkt bis zum Ort der Beerdigung.',
   'Preuzimanje': 'Abholung', 'iz bolnice, doma ili od pogrebnog društva': 'aus Krankenhaus, Wohnung oder von der Bestattung', 'Granični prelazi': 'Grenzübergänge',
   'dokumenti uredni, porodica ne čeka': 'Dokumente vollständig, die Familie wartet nicht', 'Cijelim putem klimatizovano': 'Die ganze Fahrt klimatisiert',
-  'od Beča do Sapne oko 10 sati vožnje': 'von Wien nach Sapna etwa 10 Stunden Fahrt', 'Dolazak': 'Ankunft', 'direktno do džemata i porodice': 'direkt zur Gemeinde und zur Familie',
+  'od Beča do krajnjeg odredišta': 'von Wien bis zum endgültigen Zielort', 'Dolazak': 'Ankunft', 'direktno do džemata i porodice': 'direkt zur Gemeinde und zur Familie',
   '4 / 4, Ukopno mjesto i dženaza': '4 / 4, Grabplatz und Totengebet', 'Posljednji rastanak': 'Der letzte Abschied',
   'Dogovaramo sve s mezarjem i džematom, u Bosni i Hercegovini ili na islamskim mezarjima u Austriji.': 'Wir stimmen alles mit Friedhof und Gemeinde ab, in Bosnien und Herzegowina oder auf islamischen Friedhöfen in Österreich.',
   'Dogovor s džematom': 'Absprache mit der Gemeinde', 'i mezarjem u mjestu ukopa': 'und dem Friedhof am Beerdigungsort', 'Priprema mjesta': 'Vorbereitung des Grabes',

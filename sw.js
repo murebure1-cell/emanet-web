@@ -1,5 +1,5 @@
 // Servisni radnik: aplikacija radi i bez interneta (zadnja učitana verzija) i prikazuje obavijesti.
-const CACHE = 'emanet-v10';
+const CACHE = 'emanet-v11';
 const CORE = ['/', '/index.html', '/posmrtnice.html', '/css/site.css', '/js/site.js', '/js/app.js', '/js/prica.js', '/js/nebo.js', '/js/posmrtnica.js', '/js/arhiva.js', '/js/i18n.js', '/js/sjecanje.js', '/sjecanje.html',
   '/assets/bestattung-znak.svg', '/assets/emanet-logo-servis.png', '/assets/ikone/icon-192.png'];
 
