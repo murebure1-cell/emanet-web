@@ -17,8 +17,8 @@ const DE = {
   'EMANET d.o.o. Sapna | Pogrebne usluge i prevoz umrlih iz Austrije i EU': 'EMANET Bestattung | Islamische Bestattung und Überführung von Österreich nach Bosnien',
   'Pogrebno društvo EMANET d.o.o. Sapna: prevoz umrlih iz Austrije i EU u BiH i regiju, kompletna papirologija, gasul, ukopno mjesto, posmrtnice i dženaza. Dostupni 24 sata.':
     'Bestattung EMANET: Überführung Verstorbener aus Österreich und der EU nach Bosnien und Herzegowina und in die Region, alle Dokumente, rituelle Waschung, Grabplatz, Parten und Totengebet. Rund um die Uhr erreichbar.',
-  'Pogrebno društvo EMANET, servis 0–24 h, Austrija i BiH': 'Bestattung EMANET, Service 0–24 h, Österreich und Bosnien',
-  'Dostojanstveno ih vraćamo kući.': 'Wir bringen sie in Würde nach Hause.',
+  'Pogrebno društvo EMANET, servis 0–24 h, EU i Balkan': 'Bestattung EMANET, Service 0–24 h, EU und Balkan',
+  'Dostojanstven i siguran prevoz vaših umrlih (rahmetlija)': 'Würdevolle und sichere Überführung Ihrer Verstorbenen',
   'Prevoz preminulih iz Austrije i zemalja EU u Bosnu i Hercegovinu i regiju. Preuzimamo papirologiju, gasul, ukopno mjesto i dženazu, da vi možete biti uz svoje.':
     'Überführung Verstorbener aus Österreich und der EU nach Bosnien und Herzegowina und in die Region. Wir übernehmen Dokumente, rituelle Waschung, Grabplatz und Totengebet, damit Sie bei Ihren Liebsten sein können.',
   'Kontaktirajte nas, dan i noć': 'Kontaktieren Sie uns, Tag und Nacht', 'Pogledajte put prevoza': 'Überführungsweg ansehen', 'Dežurni broj, 24 sata': 'Bereitschaft, 24 Stunden',
