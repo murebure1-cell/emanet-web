@@ -112,6 +112,7 @@ function render() {
   $('obit').className = 'obit ' + template;
   $('oPhoto').hidden = !photo; $('oPhotoPh').hidden = !!photo; if (photo) $('oPhoto').src = photo;
   $('oPhotoPh').textContent = jezikDE ? 'Foto' : 'Fotografija';
+  qrKod();
   const god = (d.datumSmrti || '').slice(0, 4);
   $('oYears').innerHTML = `${ph(d.godinaRodjenja, '19__')} – ${ph(god, '20__')}`;
   $('oNapomena').textContent = d.napomena; $('oNapomena').hidden = !d.napomena;
@@ -216,6 +217,18 @@ $('pdfBtn').onclick = async () => {
 // ---------- objava ----------
 // Objave idu u bazu na serveru (/api/objave): vide ih svi posjetioci. Objava i brisanje traže šifru osoblja.
 let editingId = null, objave = [];
+// QR kod na posmrtnici: vodi na stranicu sjećanja ovog rahmetlije (prije objave na početnu stranicu EMANET-a).
+const SAJT = 'https://emanet-dzenaze.com';
+let zadnjiQr = '';
+function qrKod() {
+  if (!window.qrcode) return;
+  const url = editingId ? `${SAJT}/sjecanje.html?p=${encodeURIComponent(editingId)}` : SAJT + '/';
+  $('oQrTxt').textContent = editingId ? (jezikDE ? 'Gedenken und Bittgebet' : 'Sjećanje i dova') : 'emanet-dzenaze.com';
+  if (url === zadnjiQr) return;
+  const q = qrcode(0, 'M'); q.addData(url); q.make();
+  $('oQr').innerHTML = `<img src="${q.createDataURL(8, 2)}" alt="QR kod">`; // bitmapa: oštra i u PDF-u
+  $('oQr').dataset.url = zadnjiQr = url;
+}
 const SIFRA = 'emanet.sifra';
 $('sifra').value = localStorage.getItem(SIFRA) || '';
 async function api(method, url, body) {
@@ -250,7 +263,7 @@ $('pubList').onclick = async e => {
   }
   if (del && confirm(t('Ukloniti ovu posmrtnicu i njenu stranicu sjećanja sa stranice za sve posjetioce?'))) {
     if (!$('sifra').value.trim()) { status('status2', 'Upišite šifru za objavu, pa kliknite Ukloni ponovo.', 'warn'); $('sifra').focus(); return; }
-    try { await api('DELETE', '/api/objave?id=' + encodeURIComponent(del)); if (editingId === del) editingId = null; status('status2', 'Posmrtnica je uklonjena.', 'ok'); list(); }
+    try { await api('DELETE', '/api/objave?id=' + encodeURIComponent(del)); if (editingId === del) { editingId = null; render(); } status('status2', 'Posmrtnica je uklonjena.', 'ok'); list(); }
     catch (err) { status('status2', err.message, 'warn'); }
   }
 };
@@ -261,7 +274,7 @@ $('pubBtn').onclick = async () => {
   const btn = $('pubBtn'); btn.disabled = true; status('status2', 'Objavljujem...');
   try {
     const rec = await api('POST', '/api/objave', {id: editingId, d, t: template, foto: photo});
-    editingId = rec.id; photo = rec.foto; await list();
+    editingId = rec.id; photo = rec.foto; render(); await list();
     status('status2', t('Objavljeno. Posmrtnicu i stranicu sjećanja sada vide svi posjetioci.') + (rec.poslano ? (jezikDE ? ` Benachrichtigung an ${rec.poslano} Gerät(e) gesendet.` : ` Obavijest je poslana na ${rec.poslano} ${rec.poslano % 10 === 1 && rec.poslano % 100 !== 11 ? 'uređaj' : 'uređaja'}.`) : ''), 'ok');
   } catch (err) { status('status2', err.message, 'warn'); }
   btn.disabled = false;
