@@ -60,7 +60,7 @@ const DE = {
   'prema željama porodice': 'nach den Wünschen der Familie', 'Termin dženaze i posmrtnica': 'Termin und Parte', 'uz imama, objava na vrijeme': 'mit dem Imam, rechtzeitig bekanntgegeben',
   'Dženaza-namaz i ukop': 'Totengebet und Beerdigung', 'porodica je samo uz svoje': 'die Familie ist nur bei ihren Liebsten',
   'Dokumenti na stolu dok ih službenica pregleda': 'Dokumente auf dem Tisch, die eine Beamtin prüft', 'Bijelo pamučno platno': 'Weißes Baumwolltuch',
-  'Autoput u sumrak': 'Autobahn in der Dämmerung', 'Bijeli nišani na mezarju iznad Sarajeva': 'Weiße Grabsteine auf einem Friedhof über Sarajevo',
+  'Autoput u sumrak': 'Autobahn in der Dämmerung', "Otvoreni Kur'an s tespihom na rahli": 'Aufgeschlagener Koran mit Gebetskette auf einem Koranständer',
 
   // mapa
   'Odaberite odakle i kuda. Prikazat ćemo vam put i okvirno trajanje prevoza.': 'Wählen Sie Start und Ziel. Wir zeigen Ihnen den Weg und die ungefähre Dauer der Überführung.',
