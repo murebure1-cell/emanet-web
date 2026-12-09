@@ -134,6 +134,9 @@ tr:last-child td{border-bottom:0}
 .ime strong{display:block}
 .akcije{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
 
+/* alat za posmrtnice unutar panela */
+.okvir-posm{display:block;width:100%;height:calc(100vh - 150px);min-height:560px;border:0;border-radius:12px;background:#0b1d1a}
+
 /* obavijest u uglu */
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--cempres);color:var(--nisan);padding:11px 18px;border-radius:10px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);font-size:14px;z-index:9;max-width:calc(100% - 32px)}
 #toast.greska{background:var(--crveno)}

@@ -52,9 +52,9 @@ const S = () => $('sadrzaj');
 async function ruta() {
   if (!ja) return;
   const [ekran, id] = location.hash.slice(1).split('/');
-  document.querySelectorAll('.meni a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + (ekran === 'predmet' || ekran === 'novi' ? 'predmeti' : ekran)));
+  document.querySelectorAll('.meni a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + (ekran === 'predmet' || ekran === 'novi' ? 'predmeti' : ekran === 'posmrtnica' ? 'posmrtnice' : ekran)));
   S().onclick = null; S().innerHTML = '<p class="prazno">Učitavam…</p>';
-  const ekrani = {pregled, predmeti, predmet: () => predmet(id), novi: () => noviPredmet(id), upiti, posmrtnice, obavijesti, osoblje};
+  const ekrani = {pregled, predmeti, predmet: () => predmet(id), novi: () => noviPredmet(id), upiti, posmrtnice, posmrtnica: () => posmrtnicaUPanelu(id), obavijesti, osoblje};
   try { await (ekrani[ekran] || pregled)(); } catch (e) { S().innerHTML = `<p class="prazno">${esc(e.message)}</p>`; }
   osvjeziBrojeve();
 }
@@ -210,7 +210,7 @@ async function predmet(id) {
       const d = p.d;
       localStorage.setItem('emanet.izPredmeta', JSON.stringify({spol: d.spol, ime: d.ime, prezime: d.prezime, imeOca: d.imeOca, godinaRodjenja: d.godinaRodjenja,
         datumSmrti: d.datumSmrti, mjestoSmrti: d.mjestoSmrti, dzenazaDatum: d.dzenazaDatum, dzenazaVrijeme: d.dzenazaVrijeme, mezarje: d.mezarje, mjestoDzenaze: d.mjestoDzenaze}));
-      open('/posmrtnice.html?iz=predmet', '_blank');
+      location.hash = '#posmrtnica/iz-predmeta';
     };
     if ($('brisiP')) $('brisiP').onclick = pokusaj(async () => {
       if (!confirm(`Trajno obrisati predmet ${d.ime} ${d.prezime} sa svim dokumentima? Ovo se ne može vratiti.`)) return;
@@ -268,7 +268,7 @@ async function upiti() {
 async function posmrtnice() {
   S().onclick = null;
   const r = await fetch('/api/objave', {cache: 'no-store'}), o = r.ok ? await r.json() : [];
-  S().innerHTML = `<div class="zaglavlje"><div><h2>Posmrtnice</h2><small>${o.length} objavljeno na stranici</small></div><a class="dugme zl" href="/posmrtnice.html" target="_blank">Nova posmrtnica</a></div>
+  S().innerHTML = `<div class="zaglavlje"><div><h2>Posmrtnice</h2><small>${o.length} objavljeno na stranici</small></div><a class="dugme zl" href="#posmrtnica">Nova posmrtnica</a></div>
     <div class="trazi"><input class="polje" id="tPosm" placeholder="Traži po imenu ili mjestu" aria-label="Traži posmrtnice"></div>
     <div class="ploca tabela"><table><thead><tr><th>Rahmetlija</th><th>Dženaza</th><th>Objavljeno</th><th></th></tr></thead><tbody id="lPosm"></tbody></table></div>`;
   const crtaj = () => {
@@ -276,7 +276,7 @@ async function posmrtnice() {
     $('lPosm').innerHTML = o.filter(x => !q || `${x.d.ime} ${x.d.prezime} ${x.d.mjestoDzenaze}`.toLowerCase().includes(q)).map(x => `<tr>
       <td><span class="slika"${x.foto ? ` style="background-image:url('${esc(x.foto)}')"` : ''}></span><span class="ime"><strong>${esc(x.d.ime)} ${esc(x.d.prezime)}</strong><span class="mut">${esc(x.d.godinaRodjenja)}${x.d.godinaRodjenja ? ' – ' : ''}${(x.d.datumSmrti || '').slice(0, 4)}</span></span></td>
       <td>${datum(x.d.dzenazaDatum)}${x.d.mjestoDzenaze ? ' · ' + esc(x.d.mjestoDzenaze) : ''}</td><td class="mut">${datum(new Date(x.objavljeno).toISOString().slice(0, 10))}</td>
-      <td><div class="akcije"><a class="dugme mali svj" href="/posmrtnice.html?uredi=${encodeURIComponent(x.id)}" target="_blank">Uredi i PDF</a>
+      <td><div class="akcije"><a class="dugme mali svj" href="#posmrtnica/${encodeURIComponent(x.id)}">Uredi i PDF</a>
         <a class="dugme mali svj" href="/sjecanje.html?p=${encodeURIComponent(x.id)}" target="_blank">Sjećanje</a>
         <button class="dugme mali opasno" data-del="${esc(x.id)}">Ukloni</button></div></td></tr>`).join('') || '<tr><td colspan="4" class="prazno">Nema posmrtnica.</td></tr>';
   };
@@ -289,6 +289,16 @@ async function posmrtnice() {
     if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'Uklanjanje nije uspjelo.');
     toast('Posmrtnica je uklonjena.'); posmrtnice();
   });
+}
+
+// Alat za posmrtnice (diktiranje, PDF, QR, objava) otvara se unutar panela, bez zaglavlja javne stranice.
+function posmrtnicaUPanelu(id) {
+  const uredi = id && id !== 'iz-predmeta';
+  const src = '/posmrtnice.html?panel=1' + (id === 'iz-predmeta' ? '&iz=predmet' : uredi ? '&uredi=' + encodeURIComponent(decodeURIComponent(id)) : '');
+  S().innerHTML = `<div class="zaglavlje"><div><h2>${uredi ? 'Ispravljanje posmrtnice' : 'Nova posmrtnica'}</h2>
+      <small>${uredi ? 'Promijenite šta treba, pa kliknite „Sačuvajte izmjene“ ispod posmrtnice.' : 'Zalijepite ili izdiktirajte podatke, provjerite ih, pa preuzmite PDF ili objavite.'}</small></div>
+      <a class="dugme svj" href="#posmrtnice">Nazad na posmrtnice</a></div>
+    <iframe class="okvir-posm" src="${esc(src)}" title="Izrada posmrtnice" allow="microphone; clipboard-write"></iframe>`;
 }
 
 async function obavijesti() {

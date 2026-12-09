@@ -17,7 +17,15 @@ function genitiv(ime) { // Mehmed -> Mehmeda, Salko -> Salke, Alija -> Alije
   if (/[ao]$/.test(ime)) return ime.slice(0, -1) + 'e';
   return ime + 'a';
 }
+// Diktiran tekst: "6. decembra 2026" -> "6.12.2026", a datum bez godine dobija tekuću godinu.
+const MJESECI_RIJEC = [/^jan/, /^feb/, /^mar/, /^apr/, /^maj|^mai/, /^jun/, /^jul/, /^aug|^avg/, /^sep/, /^okt/, /^nov/, /^dec|^dez/];
+function govorUTekst(t) {
+  return t.replace(/\b(\d{1,2})\.?\s+(januar\w*|februar\w*|mart\w*|april\w*|maj\w*|mai|jun\w*|jul\w*|august\w*|avgust\w*|septemb\w*|oktob\w*|novemb\w*|decemb\w*|dezemb\w*)\.?(?:\s+((?:19|20)\d{2}))?\.?/gi,
+    (_, d, mj, y) => `${d}.${MJESECI_RIJEC.findIndex(re => re.test(mj.toLowerCase())) + 1}.${y || new Date().getFullYear()}.`)
+    .replace(/\b(\d{1,2})\s+(?:sati\s+)?i\s+(\d{2})(?:\s+minuta)?\b/g, '$1:$2');
+}
 function parseLocal(t) {
+  t = govorUTekst(t);
   const r = {};
   const glavni = t.split(/ožalošćeni/i)[0]; // srodnici iz liste ožalošćenih ne određuju spol
   r.spol = /\b(preselila|umrla|preminula|naša\s+(?:draga|majka|mati|nana|nena|sestra|supruga|kćerka|kći|tetka|strina|ujna))\b/i.test(glavni) ? 'z' : 'm';
@@ -43,7 +51,7 @@ function parseLocal(t) {
   // godine i datumi
   m = t.match(/\b((?:19|20)\d{2})\s*[-–]\s*((?:19|20)\d{2})\b/);
   if (m) r.godinaRodjenja = m[1];
-  m = t.match(/rođen[a]?\s*(?:je\s*)?(?:\d{1,2}\.\s*\d{1,2}\.\s*)?((?:19|20)\d{2})/i) || t.match(/godište\s*:?\s*((?:19|20)\d{2})/i);
+  m = t.match(/rođen(?:a|ja)?\s*(?:je\s*)?(?:je\s*)?:?\s*(?:\d{1,2}\.\s*\d{1,2}\.\s*)?((?:19|20)\d{2})/i) || t.match(/godište\s*:?\s*((?:19|20)\d{2})/i);
   if (m) r.godinaRodjenja = m[1];
 
   const dates = [...t.matchAll(/\b(\d{1,2})\.\s*(\d{1,2})\.\s*((?:19|20)\d{2})/g)].map(x => ({i: x.index, v: iso(x[1], x[2], x[3])}));
@@ -108,6 +116,7 @@ const fmt = v => { if (!v) return ''; const [y, m, d] = v.split('-'); return `${
 const dan = v => v ? (jezikDE ? DANI_DE : DANI)[new Date(v + 'T12:00').getDay()] : '';
 
 function render() {
+  stanjeUredjivanja();
   const d = read(), z = d.spol === 'z';
   $('obit').className = 'obit ' + template;
   $('oPhoto').hidden = !photo; $('oPhotoPh').hidden = !!photo; if (photo) $('oPhoto').src = photo;
@@ -173,6 +182,35 @@ $('foto').onchange = e => {
 
 // ---------- pametno popunjavanje ----------
 const status = (el, msg, cls = '') => { $(el).textContent = t(msg); $(el).className = 'status ' + cls; };
+// Diktiranje glasom (npr. u vožnji): govor se upisuje u polje, a kad se zaustavi, podaci se popune sami.
+const Govor = window.SpeechRecognition || window.webkitSpeechRecognition;
+let diktat = null;
+if (!Govor) $('govorBtn').hidden = true;
+$('govorBtn').onclick = () => {
+  if (diktat) { diktat.stop(); return; }
+  const btn = $('govorBtn'), pocetak = $('raw').value.trim() ? $('raw').value.trim() + ' ' : '';
+  let gotovo = '', jezici = jezikDE ? ['de-AT', 'de-DE'] : ['bs-BA', 'hr-HR', 'sr-Latn-RS'];
+  const kreni = () => {
+    diktat = new Govor(); diktat.lang = jezici[0]; diktat.continuous = true; diktat.interimResults = true;
+    diktat.onresult = e => {
+      let sad = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) gotovo += x[0].transcript.trim() + '. '; else sad += x[0].transcript; }
+      $('raw').value = pocetak + gotovo + sad;
+    };
+    diktat.onerror = e => {
+      if (e.error === 'language-not-supported' && jezici.length > 1) { jezici.shift(); diktat.onend = null; diktat = null; kreni(); return; }
+      status('status', e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'Dozvolite mikrofon za ovu stranicu u postavkama preglednika.' : e.error === 'no-speech' ? 'Nisam ništa čuo. Kliknite ponovo i govorite.' : 'Diktiranje je prekinuto. Pokušajte ponovo.', 'warn');
+    };
+    diktat.onend = () => {
+      diktat = null; btn.classList.remove('slusam'); btn.textContent = t('Diktirajte glasom');
+      if (gotovo) { status('status', ''); $('fillBtn').click(); }
+    };
+    diktat.start();
+  };
+  kreni();
+  btn.classList.add('slusam'); btn.textContent = t('Zaustavite diktiranje');
+  status('status', 'Slušam. Recite npr.: ime i prezime, ime oca, rođen, umro, gdje i kada je dženaza, mezarje. Kliknite „Zaustavite diktiranje“ kad završite.');
+};
 $('exampleBtn').onclick = () => { $('raw').value = PRIMJER; $('raw').focus(); };
 $('fillBtn').onclick = async () => {
   const tekst = $('raw').value.trim();
@@ -271,10 +309,11 @@ $('pubBtn').onclick = async () => {
   const d = read();
   if (!d.ime || !d.prezime || !d.dzenazaDatum) { status('status2', 'Za objavu su potrebni ime, prezime i datum dženaze.', 'warn'); return; }
   if (!$('sifra').value.trim() && !prijavljen) { status('status2', 'Upišite šifru za objavu (dobija je osoblje EMANET-a).', 'warn'); $('sifra').focus(); return; }
-  const btn = $('pubBtn'); btn.disabled = true; status('status2', 'Objavljujem...');
+  const btn = $('pubBtn'), izmjena = !!editingId; btn.disabled = true; status('status2', izmjena ? 'Spremam izmjene...' : 'Objavljujem...');
   try {
     const rec = await api('POST', '/api/objave', {id: editingId, d, t: template, foto: photo});
     editingId = rec.id; photo = rec.foto; render(); await list();
+    if (izmjena) { status('status2', 'Izmjene su sačuvane. Posjetioci sada vide ispravljenu posmrtnicu i stranicu sjećanja.', 'ok'); btn.disabled = false; return; }
     status('status2', t('Objavljeno. Posmrtnicu i stranicu sjećanja sada vide svi posjetioci.') + (rec.poslano ? (jezikDE ? ` Benachrichtigung an ${rec.poslano} Gerät(e) gesendet.` : ` Obavijest je poslana na ${rec.poslano} ${rec.poslano % 10 === 1 && rec.poslano % 100 !== 11 ? 'uređaj' : 'uređaja'}.`) : ''), 'ok');
   } catch (err) { status('status2', err.message, 'warn'); }
   btn.disabled = false;
@@ -284,6 +323,17 @@ $('newBtn').onclick = () => {
   FIELDS.forEach(f => $(f).value = f === 'spol' ? 'm' : ''); $('raw').value = ''; $('foto').value = '';
   photo = ''; editingId = null; ageAuto = true; vrlineReset(); status('status', ''); status('status2', ''); render();
 };
+
+// Kad se ispravlja objavljena posmrtnica, to piše na vrhu, a dugme za objavu postaje "Sačuvajte izmjene".
+function stanjeUredjivanja() {
+  const ur = $('uredjivanje'), btn = $('pubBtn');
+  if (!ur || !btn) return;
+  ur.hidden = !editingId;
+  if (editingId) $('urIme').textContent = `${$('ime').value} ${$('prezime').value}`.trim();
+  btn.textContent = t(editingId ? 'Sačuvajte izmjene' : 'Objavite na stranici');
+  btn.classList.toggle('ghost', !editingId);
+}
+$('urOdustani').onclick = () => $('newBtn').click();
 
 // ---------- riječ o rahmetliji (ide na stranicu sjećanja, ne na posmrtnicu) ----------
 const VRLINE = {

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Posmrtnice | EMANET pogrebno društvo</title>
 <meta name="description" content="Izrada posmrtnica: zalijepite podatke, alat ih sam rasporedi u posmrtnicu. Preuzimanje kao PDF i objava na stranici.">
+<script>if (/[?&]panel=1/.test(location.search)) document.documentElement.classList.add('u-panelu');</script>
 <script src="js/i18n.js"></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0b1d1a">
@@ -30,6 +31,16 @@ textarea::placeholder,input::placeholder{color:#6f837c}
 textarea:focus,input:focus,select:focus{outline:none;border-color:var(--zlato);box-shadow:0 0 0 3px rgba(194,162,103,.15)}
 #raw{min-height:150px;margin-top:1rem;resize:vertical}
 .row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:1rem}
+#govorBtn.slusam{background:#7a2e24;border-color:#c86a5c;color:#fff;animation:slusam 1.4s ease-in-out infinite}
+@keyframes slusam{50%{box-shadow:0 0 0 8px rgba(200,106,92,.25)}}
+@media (prefers-reduced-motion:reduce){#govorBtn.slusam{animation:none}}
+/* unutar admin panela: bez zaglavlja, uvoda, liste objava i podnožja stranice */
+.u-panelu .nav,.u-panelu .page-head,.u-panelu .published,.u-panelu footer,.u-panelu .sifra{display:none!important}
+.u-panelu body{padding-top:0}
+.u-panelu .studio{padding-top:1.5rem}
+.uredjivanje{position:sticky;top:.8rem;z-index:20;display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;justify-content:space-between;background:#3a3016;border:1px solid var(--zlato);color:var(--nisan);border-radius:14px;padding:.9rem 1.2rem;margin:0 0 1.5rem}
+.uredjivanje p{margin:0}
+.uredjivanje b{color:var(--zlato)}
 .status{font-size:.9rem;color:var(--magla);min-height:1.4em;margin-top:.6rem}
 .status.ok{color:#9fd6a8}
 .status.warn{color:#e3c98f}
@@ -127,6 +138,12 @@ label{display:block;font-size:.82rem;font-weight:500;color:var(--magla);margin-b
   </div>
 </section>
 
+<div class="wrap">
+  <div class="uredjivanje" id="uredjivanje" role="status" hidden>
+    <p>Ispravljate objavljenu posmrtnicu: <b id="urIme"></b>. Promijenite šta treba, pa kliknite „Sačuvajte izmjene“ ispod posmrtnice. Do tada posjetioci vide staru verziju.</p>
+    <button class="btn ghost" id="urOdustani" type="button">Odustanite od izmjena</button>
+  </div>
+</div>
 <div class="wrap studio">
   <div>
     <section class="step" aria-labelledby="s1">
@@ -135,6 +152,7 @@ label{display:block;font-size:.82rem;font-weight:500;color:var(--magla);margin-b
       <textarea id="raw" placeholder="npr. Preselio je naš otac Hasan Hodžić, sin Mehmeda, rođen 1951. Umro 3.12.2026. u Beču. Dženaza u subotu 5.12.2026. u 13:30 na mezarju Goduš u Sapni. Ožalošćeni: supruga Fatima, sinovi Emir i Adnan, kćerka Amra..."></textarea>
       <div class="row">
         <button class="btn" id="fillBtn" type="button"><span class="spinner" aria-hidden="true"></span>Popuni automatski</button>
+        <button class="btn ghost" id="govorBtn" type="button">Diktirajte glasom</button>
         <button class="btn ghost" id="exampleBtn" type="button">Ubaci primjer</button>
       </div>
       <p class="status" id="status" role="status" aria-live="polite"></p>
@@ -246,7 +264,7 @@ label{display:block;font-size:.82rem;font-weight:500;color:var(--magla);margin-b
 <script src="js/site.js"></script>
 <script src="js/arhiva.js"></script>
 <script src="js/vendor/qrcode.min.js"></script>
-<script src="js/posmrtnica.js?v=5"></script>
+<script src="js/posmrtnica.js?v=7"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
