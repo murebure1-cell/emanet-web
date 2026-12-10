@@ -18,13 +18,16 @@
 .os-dlg button.no{background:transparent;color:#eef0ec;border-color:rgba(238,240,236,.3)}
 .os-dlg button:disabled{opacity:.6;cursor:wait}
 .os-dlg .greska{color:#e8a092;font-size:.9rem;min-height:1.3em;margin:.7rem 0 0}
-.os-traka{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1rem;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom));background:#3a3016;border-top:1px solid #c2a267;color:#eef0ec;font:400 .9rem "Hanken Grotesk",system-ui,sans-serif}
+.os-traka{position:fixed;left:0;right:0;bottom:0;z-index:95;display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.45rem .6rem calc(.45rem + env(safe-area-inset-bottom));background:#3a3016;border-top:1px solid #c2a267;color:#eef0ec;font:400 .85rem "Hanken Grotesk",system-ui,sans-serif}
+.os-traka .ko{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:.3rem}
 .os-traka b{color:#c2a267;font-weight:600}
-.os-traka a,.os-traka button{font:500 .88rem "Hanken Grotesk",system-ui,sans-serif;border-radius:999px;padding:.45rem .95rem;cursor:pointer;text-decoration:none;border:1px solid #c2a267;background:#c2a267;color:#0b1d1a}
+.os-traka a,.os-traka button{flex:none;white-space:nowrap;font:500 .84rem "Hanken Grotesk",system-ui,sans-serif;border-radius:999px;padding:.4rem .8rem;cursor:pointer;text-decoration:none;border:1px solid #c2a267;background:#c2a267;color:#0b1d1a}
 .os-traka .no{background:transparent;color:#eef0ec;border-color:rgba(238,240,236,.3)}
 .os-traka[hidden]{display:none}
-body.os-prijavljen{padding-bottom:64px}
-body.os-prijavljen .app-sheet{bottom:76px}`;
+@media (max-width:560px){.os-traka .ko span{display:none}.os-traka a,.os-traka button{padding:.4rem .65rem;font-size:.8rem}}
+@media (max-width:380px){.os-traka .ko{display:none}}
+body.os-prijavljen{padding-bottom:var(--os-visina,56px)}
+body.os-prijavljen .app-sheet.on{bottom:calc(var(--os-visina,56px) + 12px)}`;
   document.head.appendChild(css);
 
   const naPosmrtnicama = /\/posmrtnice\.html$/.test(location.pathname);
@@ -81,14 +84,18 @@ body.os-prijavljen .app-sheet{bottom:76px}`;
   traka.className = 'os-traka'; traka.hidden = true; traka.setAttribute('role', 'region'); traka.setAttribute('aria-label', 'Osoblje');
   document.body.appendChild(traka);
 
+  // Stranica dobija prazan prostor na dnu tačno koliko je traka visoka, da ništa ne ostane ispod nje.
+  const visina = () => document.body.style.setProperty('--os-visina', traka.offsetHeight + 'px');
+  addEventListener('resize', () => { if (!traka.hidden) visina(); }, {passive: true});
+
   function prijavljen(k) {
     ja = k;
     oznaciLinkove();
-    traka.innerHTML = `<span>Prijavljeni ste: <b></b></span>
-      ${naPosmrtnicama ? '' : '<a href="/posmrtnice.html">Nova posmrtnica</a>'}
+    traka.innerHTML = `<span class="ko"><span>Prijavljeni ste: </span><b></b></span>
+      ${naPosmrtnicama ? '' : '<a href="/posmrtnice.html">+ Posmrtnica</a>'}
       <a href="/admin.html" class="no">Admin panel</a><button type="button" class="no" id="osOdjava">Odjava</button>`;
     traka.querySelector('b').textContent = k.prikaz || k.ime;
-    traka.hidden = false; document.body.classList.add('os-prijavljen');
+    traka.hidden = false; document.body.classList.add('os-prijavljen'); visina();
     $('osOdjava').onclick = odjava;
     document.dispatchEvent(new CustomEvent('emanet:osoblje', {detail: k}));
   }
