@@ -16,6 +16,7 @@
   ],
   "shortcuts": [
     { "name": "Pozovite dežurni broj", "url": "/#kontakt" },
-    { "name": "Izrada posmrtnice", "url": "/posmrtnice.html" }
+    { "name": "Izrada posmrtnice", "url": "/posmrtnice.html" },
+    { "name": "Login admin", "url": "/?prijava=1" }
   ]
 }

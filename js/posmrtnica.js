@@ -389,11 +389,20 @@ console.assert(predloziZivot({spol: 'm', ime: 'Hasan', prezime: 'Hodžić', godi
 render(); list();
 document.fonts && document.fonts.ready.then(fit);
 
+// Prijava/odjava osoblja na samoj stranici (js/osoblje.js) odmah mijenja polje za šifru.
+function oznaciPrijavu() {
+  const s = $('sifra');
+  s.disabled = prijavljen;
+  s.placeholder = prijavljen ? 'Prijavljeni ste kao osoblje, šifra nije potrebna' : '';
+  s.closest('.sifra').hidden = prijavljen;
+}
+document.addEventListener('emanet:osoblje', e => { prijavljen = !!e.detail; oznaciPrijavu(); });
+
 // Iz admin panela: ?uredi=<id> otvara objavljenu posmrtnicu, ?iz=predmet popunjava podatke iz predmeta.
 // Prijavljeno osoblje objavljuje bez zajedničke šifre.
 (async () => {
   prijavljen = await fetch('/api/admin?a=ja', {credentials: 'same-origin'}).then(r => r.ok).catch(() => false);
-  if (prijavljen) { const s = $('sifra'); s.placeholder = 'Prijavljeni ste u admin panel, šifra nije potrebna'; s.disabled = true; }
+  oznaciPrijavu();
   const q = new URLSearchParams(location.search);
   if (q.get('iz') === 'predmet') {
     let d = null; try { d = JSON.parse(localStorage.getItem('emanet.izPredmeta')); } catch {}
