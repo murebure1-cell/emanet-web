@@ -59,6 +59,7 @@ p{max-width:64ch}
 .nav ul{display:flex;gap:2rem;list-style:none}
 .nav ul a{text-decoration:none;font-size:.95rem;color:var(--magla);transition:color .2s}
 .nav ul a:hover{color:var(--nisan)}
+.nav ul .admin-li{display:none}
 .btn{display:inline-flex;align-items:center;gap:.6rem;font:500 .98rem var(--body);text-decoration:none;padding:.85rem 1.5rem;border-radius:999px;border:1px solid var(--zlato);color:var(--noc);background:var(--zlato);cursor:pointer;transition:background .25s,color .25s,transform .15s}
 .btn:hover{background:#d4b77f}
 .btn:active{transform:scale(.97)}
@@ -256,6 +257,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 @media (max-width:960px){
   .nav ul{display:none}
   .nav ul.open{display:flex;flex-direction:column;position:absolute;top:78px;left:0;right:0;background:var(--noc);padding:1.5rem;gap:1.2rem;border-bottom:1px solid rgba(194,162,103,.2)}
+  .nav ul.open .admin-li{display:block;border-top:1px solid rgba(194,162,103,.2);padding-top:1.2rem}
+  .nav ul.open .admin-li a{color:var(--nisan)}
   .menu-toggle{display:block}
   .nav .btn{display:none}
   .intro .wrap,.route .wrap,.about .wrap,.austria .wrap,.contact .wrap{grid-template-columns:1fr}
@@ -354,6 +357,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
       <li><a href="#o-nama">O nama</a></li>
       <li><a href="#ispracaji">Sjećanja</a></li>
       <li><a href="#kontakt">Kontakt</a></li>
+      <li class="admin-li"><a href="admin.html">Admin login</a></li>
     </ul>
     <a class="btn" href="#kontakt">Pozovite nas</a>
   </div>
@@ -754,6 +758,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
   <div class="wrap">
     <span>© <span id="year"></span> EMANET d.o.o. Sapna. ID broj 210283390003.</span>
     <span>Bestattung EMANET, pogrebno društvo. Servis 0–24 h. Fotografije: Unsplash.</span>
+    <span><a href="admin.html">Prijava za osoblje</a></span>
   </div>
 </footer>
 

@@ -1,4 +1,4 @@
-// Prijava osoblja unutar same stranice/aplikacije: "Login admin" u meniju i podnožju otvara prozor za prijavu.
+// Prijava osoblja unutar same stranice/aplikacije: "Admin login" u meniju i "Prijava za osoblje" u podnožju otvaraju prozor za prijavu.
 // Nakon prijave na vrhu stoji traka osoblja (nova posmrtnica, admin panel, odjava), a posmrtnice se objavljuju bez šifre.
 // Prijava koristi istu sesiju (kolačić) kao admin.html, pa je osoba prijavljena i u admin panelu.
 (() => {
@@ -6,10 +6,6 @@
 
   const css = document.createElement('style');
   css.textContent = `
-.os-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:none}
-.nav ul .os-link{font-size:.95rem;color:var(--magla)}
-.nav ul .os-link:hover{color:var(--nisan)}
-footer .os-link{color:var(--zlato,#c2a267);text-decoration:underline;text-underline-offset:3px}
 .os-dlg{margin:auto;border:1px solid rgba(194,162,103,.35);border-radius:18px;background:#12302b;color:#eef0ec;padding:1.6rem 1.5rem 1.3rem;width:min(380px,calc(100% - 24px));font-family:"Hanken Grotesk",system-ui,sans-serif;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
 .os-dlg::backdrop{background:rgba(5,12,11,.7)}
 .os-dlg h2{font:400 1.5rem/1.2 "Marcellus",serif;margin:0 0 .2rem}
@@ -34,19 +30,12 @@ body.os-prijavljen .app-sheet{bottom:76px}`;
   const naPosmrtnicama = /\/posmrtnice\.html$/.test(location.pathname);
   let ja = null;
 
-  // "Login admin" na kraju menija i u podnožju.
-  const linkovi = [];
-  const dodajLink = (roditelj, kao) => {
-    if (!roditelj) return;
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'os-link'; b.textContent = 'Login admin';
-    b.onclick = () => ja ? (location.href = '/admin.html') : otvori();
-    if (kao === 'li') { const li = document.createElement('li'); li.appendChild(b); roditelj.appendChild(li); }
-    else { const s = document.createElement('span'); s.appendChild(b); roditelj.appendChild(s); }
-    linkovi.push(b);
-  };
-  dodajLink(document.getElementById('menu'), 'li');
-  dodajLink(document.querySelector('footer .wrap'), 'span');
+  // Postojeći linkovi "Admin login" (meni na mobitelu) i "Prijava za osoblje" (podnožje) otvaraju prijavu ovdje,
+  // umjesto odlaska na admin.html. Kad je osoba prijavljena, vode u admin panel.
+  const linkovi = [...document.querySelectorAll('#menu a[href$="admin.html"], footer a[href$="admin.html"]')]
+    .map(a => ({a, tekst: a.textContent}));
+  linkovi.forEach(({a}) => a.addEventListener('click', e => { if (!ja) { e.preventDefault(); otvori(); } }));
+  const oznaciLinkove = () => linkovi.forEach(({a, tekst}) => a.textContent = ja ? 'Admin panel' : tekst);
 
   // Prozor za prijavu.
   const dlg = document.createElement('dialog');
@@ -94,7 +83,7 @@ body.os-prijavljen .app-sheet{bottom:76px}`;
 
   function prijavljen(k) {
     ja = k;
-    linkovi.forEach(b => b.textContent = 'Admin panel');
+    oznaciLinkove();
     traka.innerHTML = `<span>Prijavljeni ste: <b></b></span>
       ${naPosmrtnicama ? '' : '<a href="/posmrtnice.html">Nova posmrtnica</a>'}
       <a href="/admin.html" class="no">Admin panel</a><button type="button" class="no" id="osOdjava">Odjava</button>`;
@@ -106,7 +95,7 @@ body.os-prijavljen .app-sheet{bottom:76px}`;
   async function odjava() {
     await fetch('/api/admin?a=odjava', {method: 'POST', credentials: 'same-origin', headers: {'x-emanet': '1'}}).catch(() => {});
     ja = null;
-    linkovi.forEach(b => b.textContent = 'Login admin');
+    oznaciLinkove();
     traka.hidden = true; document.body.classList.remove('os-prijavljen');
     document.dispatchEvent(new CustomEvent('emanet:osoblje', {detail: null}));
   }

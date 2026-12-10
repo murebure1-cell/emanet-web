@@ -48,6 +48,7 @@ p{max-width:64ch}
 .nav ul a{text-decoration:none;font-size:.95rem;color:var(--magla);transition:color .2s}
 .nav ul a:hover,.nav ul a[aria-current]{color:var(--nisan)}
 .nav .btn{padding:.6rem 1.15rem;font-size:.9rem}
+.nav ul .admin-li{display:none}
 .menu-toggle{display:none;background:none;border:0;color:var(--nisan);font:inherit;cursor:pointer}
 
 footer{border-top:1px solid rgba(194,162,103,.18);padding:2.5rem 0;color:var(--magla);font-size:.88rem}
@@ -57,6 +58,8 @@ footer a{text-decoration:none;color:var(--nisan)}
 @media (max-width:960px){
   .nav ul{display:none}
   .nav ul.open{display:flex;flex-direction:column;position:absolute;top:78px;left:0;right:0;background:var(--noc);padding:1.5rem;gap:1.2rem;border-bottom:1px solid rgba(194,162,103,.2)}
+  .nav ul.open .admin-li{display:block;border-top:1px solid rgba(194,162,103,.2);padding-top:1.2rem}
+  .nav ul.open .admin-li a{color:var(--nisan)}
   .menu-toggle{display:block}
   .nav .btn{display:none}
 }
