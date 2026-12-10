@@ -11,7 +11,7 @@ const DE = {
   'Servis 0–24 h:': 'Service 0–24 h:', 'Zatvori': 'Schließen', 'Uvod': 'Einleitung',
   'Bestattung EMANET, pogrebno društvo. Servis 0–24 h. Fotografije: Unsplash.': 'Bestattung EMANET. Service 0–24 h. Fotos: Unsplash.',
   'EMANET d.o.o. Sapna. ID broj 210283390003.': 'EMANET d.o.o. Sapna. ID-Nummer 210283390003.',
-  'Instalirajte aplikaciju': 'App installieren', 'Obavijesti': 'Benachrichtigungen',
+  'Instalirajte aplikaciju': 'App installieren', 'Prijava za osoblje': 'Anmeldung für Mitarbeiter', 'Obavijesti': 'Benachrichtigungen',
 
   // početna: uvod
   'EMANET d.o.o. Sapna | Pogrebne usluge i prevoz umrlih iz Austrije i EU': 'EMANET Bestattung | Islamische Bestattung und Überführung von Österreich nach Bosnien',
