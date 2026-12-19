@@ -72,6 +72,10 @@ function parseLocal(t) {
   if (m) r.mezarje = m[1].replace(/\s+u$/, '');
   m = t.match(new RegExp(`mezarj[^\\n]{0,40}?\\bu\\s+(${WORD})`));
   if (m) r.mjestoDzenaze = m[1];
+  if (!r.mjestoDzenaze) { // "dženaza ... u rodnom mjestu Labuništa"
+    m = t.match(new RegExp(`[Dd]ženaz[^\\n]*?\\bmjestu\\s+(${WORD})`));
+    if (m) r.mjestoDzenaze = m[1];
+  }
   if (r.mezarje && r.mjestoDzenaze && r.mezarje.endsWith(' ' + r.mjestoDzenaze)) r.mezarje = r.mezarje.slice(0, -r.mjestoDzenaze.length - 1);
 
   m = t.match(/([^.\n]*(?:dženaza[- ]namaz|klanjat)[^\n]*?\.)(?:\s|$)/i);
@@ -143,7 +147,7 @@ function render() {
     $('oBot').textContent = 'Kontakt telefon za dženaze u Austriji: +43 650 531 25 58';
     $('oRahmet').textContent = z ? 'Rahmetullahi alejha rahmeten wasiaten' : 'Rahmetullahi alejhi rahmeten wasiaten';
     $('oIntro').textContent = `Tužnim srcem javljamo džematlijama, svim prijateljima i poznanicima da je ${z ? 'naša draga' : 'naš dragi'}`;
-    $('oName').innerHTML = `${tit}${ph(d.prezime.toUpperCase(), 'PREZIME')} (${ph(d.imeOca.toUpperCase(), 'OCA')}) ${ph(d.ime.toUpperCase(), 'IME')}`;
+    $('oName').innerHTML = `${tit}${ph(d.prezime.toUpperCase(), 'PREZIME')} ${d.imeOca || !(d.ime || d.prezime) ? `(${ph(d.imeOca.toUpperCase(), 'OCA')}) ` : ''}${ph(d.ime.toUpperCase(), 'IME')}`;
     $('oSmrt').innerHTML = `dana ${ph(fmt(d.datumSmrti), '__. __. ____.')} godine${d.godinaZivota ? `, u svojoj ${esc(d.godinaZivota)}. godini života,` : ''}${d.mjestoSmrti ? ` u ${esc(d.mjestoSmrti)}` : ''} ${z ? 'preselila' : 'preselio'} je na ahiret.`;
     $('oDzenaza').innerHTML = `Dženaza će se obaviti ${d.dzenazaDatum ? 'u ' + dan(d.dzenazaDatum) + ', ' : ''}${ph(fmt(d.dzenazaDatum), '__. __. ____.')} godine`
       + (d.dzenazaVrijeme ? ` u ${esc(d.dzenazaVrijeme)} sati` : '')
