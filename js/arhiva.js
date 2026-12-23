@@ -32,3 +32,15 @@ async function svaSjecanja() {
     godinaRodjenja: x.d.godinaRodjenja, godinaSmrti: (x.d.datumSmrti || '').slice(0, 4), datum: x.d.datumSmrti, zivot: (jezikDE && x.de && x.de.zivot) || x.d.zivot || '', mjestoDzenaze: jezikDE && x.de && x.de.mjestoDzenaze, foto: x.foto, objava: x}));
   return objave.concat(ARHIVA.map(a => ({...a, zivot: jezikDE ? a.zivot_de : a.zivot, url: 'sjecanje.html?a=' + a.id})));
 }
+// Zajednički ispis jedne posmrtnice (početna i spisak posmrtnica).
+const DANI = ['nedjelju','ponedjeljak','utorak','srijedu','četvrtak','petak','subotu'];
+const punoIme = x => escH([x.titula, x.ime, x.prezime].filter(Boolean).join(' '));
+const godineZivota = x => escH([x.godinaRodjenja, x.godinaSmrti].filter(Boolean).join(' – '));
+function redDzenaze(x) {
+  const d = x.objava && x.objava.d;
+  if (!d || !d.dzenazaDatum) return (jezikDE ? 'Verabschiedet am ' : 'Ispraćaj ') + datumRijecima(x.datum);
+  const [g, m, dd] = d.dzenazaDatum.split('-').map(Number), dan = (jezikDE ? DANI_DE : DANI)[new Date(g, m - 1, dd).getDay()];
+  return escH(jezikDE
+    ? `Beerdigung am ${dan}, ${dd}. ${m}. ${g}${d.dzenazaVrijeme ? ` um ${d.dzenazaVrijeme} Uhr` : ''}${d.mjestoDzenaze ? ` in ${x.mjestoDzenaze || mjestoDE(d.mjestoDzenaze)}` : ''}`
+    : `Dženaza u ${dan}, ${dd}. ${m}. ${g}.${d.dzenazaVrijeme ? ` u ${d.dzenazaVrijeme}` : ''}${d.mjestoDzenaze ? ` u ${d.mjestoDzenaze}` : ''}`);
+}

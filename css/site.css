@@ -44,7 +44,7 @@ p{max-width:64ch}
 .bw{display:flex;align-items:flex-end;font:700 1.34rem/1 var(--body);letter-spacing:.03em;color:var(--nisan)}
 .bw svg{width:.8em;height:.76em;margin:0 .04em .02em}
 .bb{display:block;margin-top:5px;background:#3f9b3a;color:#fff;font:600 .55rem/1 var(--body);letter-spacing:.34em;padding:3px 0 3px .34em;text-align:center;white-space:nowrap}
-.nav ul{display:flex;gap:2rem;list-style:none}
+.nav ul{display:flex;gap:1.25rem;list-style:none;white-space:nowrap}
 .nav ul a{text-decoration:none;font-size:.95rem;color:var(--magla);transition:color .2s}
 .nav ul a:hover,.nav ul a[aria-current]{color:var(--nisan)}
 .nav .btn{padding:.6rem 1.15rem;font-size:.9rem}
@@ -55,7 +55,7 @@ footer{border-top:1px solid rgba(194,162,103,.18);padding:2.5rem 0;color:var(--m
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 footer a{text-decoration:none;color:var(--nisan)}
 
-@media (max-width:960px){
+@media (max-width:1200px){
   .nav ul{display:none}
   .nav ul.open{display:flex;flex-direction:column;position:absolute;top:78px;left:0;right:0;background:var(--noc);padding:1.5rem;gap:1.2rem;border-bottom:1px solid rgba(194,162,103,.2)}
   .nav ul.open .admin-li{display:block;border-top:1px solid rgba(194,162,103,.2);padding-top:1.2rem}

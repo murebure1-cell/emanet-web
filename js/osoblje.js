@@ -30,7 +30,7 @@ body.os-prijavljen{padding-bottom:var(--os-visina,56px)}
 body.os-prijavljen .app-sheet.on{bottom:calc(var(--os-visina,56px) + 12px)}`;
   document.head.appendChild(css);
 
-  const naPosmrtnicama = /\/posmrtnice\.html$/.test(location.pathname);
+  const naIzradi = /\/izrada\.html$/.test(location.pathname);
   let ja = null;
 
   // Postojeći linkovi "Admin login" (meni na mobitelu) i "Prijava za osoblje" (podnožje) otvaraju prijavu ovdje,
@@ -92,7 +92,7 @@ body.os-prijavljen .app-sheet.on{bottom:calc(var(--os-visina,56px) + 12px)}`;
     ja = k;
     oznaciLinkove();
     traka.innerHTML = `<span class="ko"><span>Prijavljeni ste: </span><b></b></span>
-      ${naPosmrtnicama ? '' : '<a href="/posmrtnice.html">+ Posmrtnica</a>'}
+      ${naIzradi ? '' : '<a href="/izrada.html">+ Posmrtnica</a>'}
       <a href="/admin.html" class="no">Admin panel</a><button type="button" class="no" id="osOdjava">Odjava</button>`;
     traka.querySelector('b').textContent = k.prikaz || k.ime;
     traka.hidden = false; document.body.classList.add('os-prijavljen'); visina();

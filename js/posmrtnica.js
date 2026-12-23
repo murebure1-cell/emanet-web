@@ -115,13 +115,13 @@ FIELDS.forEach(f => $(f).addEventListener('input', () => { if (f !== 'godinaZivo
 // ---------- pregled ----------
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ph = (v, p) => v ? esc(v) : `<span class="ph">${p}</span>`;
-const DANI = ['nedjelju','ponedjeljak','utorak','srijedu','četvrtak','petak','subotu'];
 const fmt = v => { if (!v) return ''; const [y, m, d] = v.split('-'); return `${+d}. ${+m}. ${y}${jezikDE ? '' : '.'}`; };
 const dan = v => v ? (jezikDE ? DANI_DE : DANI)[new Date(v + 'T12:00').getDay()] : '';
 
 function render() {
   stanjeUredjivanja();
   const d = read(), z = d.spol === 'z';
+  if (/^[-–\s]*$/.test(d.imeOca)) d.imeOca = ''; // upisana samo crtica: ime oca nije poznato
   $('obit').className = 'obit ' + template;
   $('oPhoto').hidden = !photo; $('oPhotoPh').hidden = !!photo; if (photo) $('oPhoto').src = photo;
   $('oPhotoPh').textContent = jezikDE ? 'Foto' : 'Fotografija';
@@ -258,7 +258,7 @@ $('pdfBtn').onclick = async () => {
 
 // ---------- objava ----------
 // Objave idu u bazu na serveru (/api/objave): vide ih svi posjetioci. Objava i brisanje traže šifru osoblja.
-let editingId = null, objave = [], prijavljen = false;
+let editingId = null, prijavljen = false;
 // QR kod na posmrtnici: vodi na stranicu sjećanja ovog rahmetlije (prije objave na početnu stranicu EMANET-a).
 const SAJT = 'https://emanet-dzenaze.com';
 let zadnjiQr = '';
@@ -280,35 +280,15 @@ async function api(method, url, body) {
   localStorage.setItem(SIFRA, $('sifra').value.trim());
   return j;
 }
-async function list() {
-  const ul = $('pubList'), sve = await svaSjecanja();
-  objave = sve.filter(x => x.objava).map(x => x.objava);
-  $('pubEmpty').hidden = sve.length > 0;
-  ul.innerHTML = sve.map(x => `<li>
-      <h3>${x.titula ? esc(x.titula) + ' ' : ''}${esc(x.ime)} ${esc(x.prezime)}</h3>
-      <div class="y">${esc(x.godinaRodjenja || '')}${x.godinaRodjenja ? ' – ' : ''}${esc(x.godinaSmrti || '')}</div>
-      <p>${x.objava && x.objava.d.dzenazaDatum
-        ? (jezikDE ? 'Beerdigung am ' + dan(x.objava.d.dzenazaDatum) + ', ' + fmt(x.objava.d.dzenazaDatum) + (x.objava.d.mjestoDzenaze ? ' in ' + esc(x.mjestoDzenaze || mjestoDE(x.objava.d.mjestoDzenaze)) : '')
-                  : 'Dženaza u ' + dan(x.objava.d.dzenazaDatum) + ', ' + fmt(x.objava.d.dzenazaDatum) + (x.objava.d.mjestoDzenaze ? ' u ' + esc(x.objava.d.mjestoDzenaze) : ''))
-        : (jezikDE ? 'Verabschiedet am ' : 'Ispraćaj ') + datumRijecima(x.datum)}</p>
-      <div class="row"><a class="btn" href="${x.url}">Sjećanje i dova</a>${x.objava ? `<button class="btn ghost" data-open="${x.objava.id}" type="button">Uredi</button><button class="btn ghost" data-del="${x.objava.id}" type="button">Ukloni</button>` : ''}</div>
-    </li>`).join('');
+// Otvara objavljenu posmrtnicu za ispravljanje (iz admin panela).
+async function uredi(id) {
+  const x = (await ucitajObjave()).find(i => i.id === id);
+  if (!x) { status('status2', 'Nije pronađeno.', 'warn'); return; }
+  editingId = x.id; template = x.t === 't-krem' ? 't-krem' : 't-bijela'; photo = x.foto || '';
+  FIELDS.forEach(f => $(f).value = x.d[f] || ''); vrlineReset();
+  document.querySelectorAll('.tpl button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === template));
+  ageAuto = false; render();
 }
-$('pubList').onclick = async e => {
-  const o = e.target.dataset.open, del = e.target.dataset.del;
-  if (o) {
-    const x = objave.find(i => i.id === o); if (!x) return;
-    editingId = x.id; template = x.t === 't-krem' ? 't-krem' : 't-bijela'; photo = x.foto || '';
-    FIELDS.forEach(f => $(f).value = x.d[f] || ''); vrlineReset();
-    document.querySelectorAll('.tpl button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === template));
-    ageAuto = false; render(); scrollTo({top: 0, behavior: 'smooth'});
-  }
-  if (del && confirm(t('Ukloniti ovu posmrtnicu i njenu stranicu sjećanja sa stranice za sve posjetioce?'))) {
-    if (!$('sifra').value.trim() && !prijavljen) { status('status2', 'Upišite šifru za objavu, pa kliknite Ukloni ponovo.', 'warn'); $('sifra').focus(); return; }
-    try { await api('DELETE', '/api/objave?id=' + encodeURIComponent(del)); if (editingId === del) { editingId = null; render(); } status('status2', 'Posmrtnica je uklonjena.', 'ok'); list(); }
-    catch (err) { status('status2', err.message, 'warn'); }
-  }
-};
 $('pubBtn').onclick = async () => {
   const d = read();
   if (!d.ime || !d.prezime || !d.dzenazaDatum) { status('status2', 'Za objavu su potrebni ime, prezime i datum dženaze.', 'warn'); return; }
@@ -316,7 +296,7 @@ $('pubBtn').onclick = async () => {
   const btn = $('pubBtn'), izmjena = !!editingId; btn.disabled = true; status('status2', izmjena ? 'Spremam izmjene...' : 'Objavljujem...');
   try {
     const rec = await api('POST', '/api/objave', {id: editingId, d, t: template, foto: photo});
-    editingId = rec.id; photo = rec.foto; render(); await list();
+    editingId = rec.id; photo = rec.foto; render();
     if (izmjena) { status('status2', 'Izmjene su sačuvane. Posjetioci sada vide ispravljenu posmrtnicu i stranicu sjećanja.', 'ok'); btn.disabled = false; return; }
     status('status2', t('Objavljeno. Posmrtnicu i stranicu sjećanja sada vide svi posjetioci.') + (rec.poslano ? (jezikDE ? ` Benachrichtigung an ${rec.poslano} Gerät(e) gesendet.` : ` Obavijest je poslana na ${rec.poslano} ${rec.poslano % 10 === 1 && rec.poslano % 100 !== 11 ? 'uređaj' : 'uređaja'}.`) : ''), 'ok');
   } catch (err) { status('status2', err.message, 'warn'); }
@@ -390,7 +370,7 @@ $('zivotBtn').onclick = () => {
 };
 console.assert(predloziZivot({spol: 'm', ime: 'Hasan', prezime: 'Hodžić', godinaRodjenja: '1951', mjestoSmrti: 'Beču'}, ['vakif']).startsWith('Rahmetli Hasan Hodžić rođen je 1951. godine, a preselio je na ahiret u Beču. Kao vakif'), 'zivot');
 
-render(); list();
+render();
 document.fonts && document.fonts.ready.then(fit);
 
 // Prijava/odjava osoblja na samoj stranici (js/osoblje.js) odmah mijenja polje za šifru.
@@ -414,5 +394,5 @@ document.addEventListener('emanet:osoblje', e => { prijavljen = !!e.detail; ozna
     if (d) { FIELDS.forEach(f => { if (d[f]) $(f).value = d[f]; }); ageAuto = true; autoAge(); render(); }
   }
   const u = q.get('uredi');
-  if (u) { await list(); const b = $('pubList').querySelector(`[data-open="${CSS.escape(u)}"]`); if (b) b.click(); }
+  if (u) await uredi(u);
 })();

@@ -294,7 +294,7 @@ async function posmrtnice() {
 // Alat za posmrtnice (diktiranje, PDF, QR, objava) otvara se unutar panela, bez zaglavlja javne stranice.
 function posmrtnicaUPanelu(id) {
   const uredi = id && id !== 'iz-predmeta';
-  const src = '/posmrtnice.html?panel=1' + (id === 'iz-predmeta' ? '&iz=predmet' : uredi ? '&uredi=' + encodeURIComponent(decodeURIComponent(id)) : '');
+  const src = '/izrada.html?panel=1' + (id === 'iz-predmeta' ? '&iz=predmet' : uredi ? '&uredi=' + encodeURIComponent(decodeURIComponent(id)) : '');
   S().innerHTML = `<div class="zaglavlje"><div><h2>${uredi ? 'Ispravljanje posmrtnice' : 'Nova posmrtnica'}</h2>
       <small>${uredi ? 'Promijenite šta treba, pa kliknite „Sačuvajte izmjene“ ispod posmrtnice.' : 'Zalijepite ili izdiktirajte podatke, provjerite ih, pa preuzmite PDF ili objavite.'}</small></div>
       <a class="dugme svj" href="#posmrtnice">Nazad na posmrtnice</a></div>

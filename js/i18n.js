@@ -153,6 +153,8 @@ const DE = {
   'Hvala. Upit je stigao dežurnom, zovemo vas što prije.': 'Danke. Die Anfrage ist beim Bereitschaftsdienst angekommen, wir rufen Sie so bald wie möglich an.',
 
   // alat za posmrtnice
+  'Izrada posmrtnice | EMANET pogrebno društvo': 'Parte erstellen | EMANET Bestattung', 'Otvorite posmrtnicu': 'Parte öffnen', 'Nije pronađeno.': 'Nicht gefunden.',
+  'Objavljene posmrtnice i sjećanja na naše rahmetlije: datum i mjesto dženaze, riječ o životu i dova.': 'Veröffentlichte Parten und Gedenkseiten: Datum und Ort der Beerdigung, Worte über das Leben und Bittgebet.',
   'Posmrtnice | EMANET pogrebno društvo': 'Parten | EMANET Bestattung',
   'Izrada posmrtnica: zalijepite podatke, alat ih sam rasporedi u posmrtnicu. Preuzimanje kao PDF i objava na stranici.': 'Parten erstellen: Angaben einfügen, das Werkzeug ordnet sie in die Parte ein. Download als PDF und Veröffentlichung auf der Seite.',
   'Izrada posmrtnice': 'Parte erstellen', 'Zalijepite podatke koje je poslala porodica. Alat ih sam rasporedi u posmrtnicu, a vi provjerite, preuzmete PDF ili objavite na stranici.': 'Fügen Sie die Angaben der Familie ein. Das Werkzeug ordnet sie in die Parte ein; Sie prüfen, laden das PDF herunter oder veröffentlichen.',
@@ -228,7 +230,7 @@ const DANI_DE = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag'
 @media (max-width:400px){.jezik-prekidac{margin-left:.5rem;margin-right:.5rem}.jezik-prekidac button{min-width:34px;padding:.5rem .5rem}}
 .jezik-prekidac button{background:none;border:0;color:var(--magla,#9fb2ab);font:600 .78rem/1 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:.06em;padding:.5rem .7rem;cursor:pointer;min-width:40px;min-height:34px}
 .jezik-prekidac button[aria-pressed="true"]{background:#c2a267;color:#0b1d1a}
-@media (min-width:961px){.jezik-prekidac{order:3;margin-left:1.4rem;margin-right:0}.nav .wrap > .btn{order:4;margin-left:1rem}}`;
+@media (min-width:1201px){.jezik-prekidac{order:3;margin-left:1.4rem;margin-right:0}.nav .wrap > .btn{order:4;margin-left:1rem}}`;
   document.head.appendChild(css);
 
   function prevedi(root) {
